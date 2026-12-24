@@ -33,13 +33,13 @@ class WeatherRepository {
 
 `HttpClient` даёт только API: реальную работу по сети делает движок конкретной платформы, и артефакт этого движка нужно объявить в каждом платформенном source set.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68701)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/the-shared-ktor-client-compiles-fine-but-throws-on-ios-only-as-soon/)
 
 ### 4. Шлюз отдаёт HTML с кодом 502, и общий клиент падает внутри `body<User>()`. Как в Ktor подключается JSON и где место этой ошибке?
 
 `body<T>()` умеет только десериализовать; решение о том, что ответ является ошибкой, требует отдельной работы, и по умолчанию Ktor её не делает, поэтому 502 нужно превратить в типизированную ошибку до любого разбора.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68703)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/a-gateway-returns-an-html-502-and-the-shared-client-blows-up-inside-body-user/)
 
 ### 5. Найдите баг: после переезда API на `/v2` лента по-прежнему грузится, а каждый запрос профиля получает 404.
 
@@ -87,13 +87,13 @@ fun main() {
 
 Установите в Ktor плагин `Auth` с провайдером `bearer { }`: `loadTokens` отдаёт сохранённую пару, а на 401 Ktor вызывает `refreshTokens`, один раз повторяет запрос с новым токеном и пропускает 401 дальше, если refresh вернул `null`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68719)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/how-do-you-attach-a-bearer-token-in-the-shared-ktor-client-and-refresh/)
 
 ### 8. В ленте перемешаны объекты post, ad и banner под одним ключом `type`. Как разобрать это через kotlinx.serialization в общем коде?
 
 Опишите их как `@Serializable sealed`-иерархию: плагин компилятора сам регистрирует наследников, а `Json` пишет и читает дискриминатор класса (по умолчанию `type`), чтобы их различать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68704)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/a-feed-mixes-post-ad-and-banner-objects-under-one-type-key/)
 
 ### 9. Запрос SQLDelight мгновенный в JVM-тесте и роняет кадры на устройстве. Что делает драйвер каждой платформы и где выполняется сам запрос?
 
@@ -111,7 +111,7 @@ SQLDelight генерирует обычный блокирующий код, д
 
 `asFlow()` регистрирует `Query.Listener` на таблицы, которые читает запрос, а SQLDelight уведомляет этих слушателей только тогда, когда запись идёт через сгенерированный API того же самого драйвера.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68707)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/a-list-backed-by-a-sqldelight-query-never-refreshes-after-a-write/)
 
 ### 12. Koin-модули лежат в `commonMain`. Как iOS-приложение запускает этот граф и как Swift достаёт из него репозиторий?
 
@@ -123,19 +123,19 @@ Swift никогда не общается с Koin напрямую: конте�
 
 Контейнер даёт вам lifetime-ы, одну точку подмены и способ достать зависимость, чтобы iOS не выписывал конструктор на двенадцать аргументов, а пока это не нужно, ручные фабрики остаются нормальным DI и читаются проще.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68709)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/your-shared-module-wires-everything-in-one-object-of-factory-functions/)
 
 ### 14. Где в KMP-приложении хранить auth-токен: в multiplatform-settings или за собственным интерфейсом поверх Keychain и Keystore?
 
 `multiplatform-settings` является правильным дефолтом для настроек и неправильным домом для токена, потому что гарантии, которые нужны секрету, невыразимы через `putString(key, value)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68710)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/where-does-the-auth-token-live-in-a-kmp-app/)
 
 ### 15. Объявлений `expect` уже больше десятка, и каждый новый target означает ещё одну папку с `actual`. Когда expect/actual становится неправильным инструментом?
 
 `expect`/`actual` работает как переключатель на этапе компиляции без шва: имя жёстко связано ровно с одной реализацией на target, поэтому всё, что вы захотите подменить, настроить или зафейкать, должно жить за интерфейсом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/#q-68711)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp-shared-module/your-expect-declarations-have-grown-past-a-dozen-and-every-new-target-means/)
 
 ### 16. Вы добавили target `watchosArm64`, и код в `appleMain`, который вчера собирался, перестал компилироваться. Откуда вообще берутся source set-ы вроде `iosMain` и `appleMain`?
 

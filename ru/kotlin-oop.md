@@ -8,67 +8,67 @@
 
 `data class` предназначен для хранения значений: по свойствам primary-конструктора компилятор генерирует `equals()`/`hashCode()`, `toString()`, `copy()` и `componentN()` для деструктуризации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3801)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-a-data-class-what-does-the-compiler-generate-for-it/)
 
 ### 2. Что такое sealed-классы и sealed-интерфейсы и как они делают `when` исчерпывающим?
 
 У sealed-класса или sealed-интерфейса закрытый набор прямых подтипов, известный на этапе компиляции, поэтому `when` по нему покрывает все случаи без `else`, а компилятор подсвечивает каждый такой `when` сразу, как только вы добавляете новый подтип.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3802)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-are-sealed-classes-and-sealed-interfaces/)
 
 ### 3. Что такое `enum class`, могут ли его константы хранить данные и когда лучше выбрать sealed-класс?
 
 `enum class` задаёт фиксированный набор именованных экземпляров одного типа; у констант могут быть свойства из конструктора, методы и даже собственные переопределения, но форма у всех одна и каждая существует ровно в одном экземпляре.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63808)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-an-enum-class-can-its-constants-hold-data/)
 
 ### 4. Чем абстрактный класс отличается от интерфейса в Kotlin и почему классы по умолчанию final?
 
 Абстрактный класс может хранить состояние и имеет конструктор, но унаследовать можно только один; интерфейс состояния не хранит, зато класс может реализовать сколько угодно интерфейсов, и в обоих могут быть реализованные методы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3806)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-the-difference-between-an-abstract-class-and-an-interface-in-kotlin/)
 
 ### 5. Назовите четыре принципа ООП. Чем перегрузка отличается от переопределения?
 
 Четыре принципа: инкапсуляция, абстракция, наследование и полиморфизм; перегрузка (overloading) даёт одно имя с разными параметрами и выбирается при компиляции, а переопределение (overriding) заменяет метод в подклассе и выбирается во время выполнения по реальному типу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63815)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-are-the-four-oop-principles/)
 
 ### 6. Какие модификаторы видимости есть в Kotlin и что на самом деле охватывает `internal`?
 
 В Kotlin есть `public` (по умолчанию), `private`, `protected` и `internal`; `internal` означает видимость везде внутри одного модуля, то есть набора файлов, которые компилируются вместе, например source set `main` одного Gradle-модуля.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63801)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/which-visibility-modifiers-does-kotlin-have/)
 
 ### 7. Что такое функции- и свойства-расширения, во что они компилируются и есть ли у них доступ к private-членам?
 
 Расширение добавляет функцию или свойство существующему типу, не меняя его исходник; оно компилируется в статический метод, который получает receiver первым параметром, поэтому видит только public- и internal-члены receiver, но не private.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3804)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-are-extension-functions-and-properties-how-are-they-compiled/)
 
 ### 8. Что такое `infix`-функция и каким правилам она должна соответствовать?
 
 `infix`-функция представляет собой член класса или расширение ровно с одним параметром, которую можно вызывать без точки и скобок: `a to b` вместо `a.to(b)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63818)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-an-infix-function/)
 
 ### 9. Чем отличаются scope-функции `let`, `run`, `with`, `apply` и `also`?
 
 Все они выполняют блок над объектом и различаются двумя вещами: доступен ли объект внутри блока как `this` или как `it` и что возвращает вызов (сам объект или результат блока).
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3805)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-the-difference-between-the-scope-functions-let-run-with-apply-and-also/)
 
 ### 10. Что такое контракт `equals`/`hashCode` и почему переопределять нужно оба метода сразу?
 
 Равные объекты обязаны возвращать одинаковый `hashCode`; если переопределить только `equals`, `HashSet` или `HashMap` обычно ищет не в той корзине и не находит объект, равный уже сохранённому.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63813)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-the-equals-hashcode-contract/)
 
 ### 11. Чем вложенный (nested) класс отличается от `inner`-класса в Kotlin и как `inner` может привести к утечке Fragment?
 
 Вложенный класс не хранит ссылку на внешний экземпляр (это статический вложенный класс в терминах Java), а `inner`-класс хранит скрытую ссылку на него: может обращаться к членам внешнего класса, но и держит внешний объект в памяти.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63811)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-the-difference-between-a-nested-class-and-an-inner-class-in-kotlin/)
 
 ### 12. Что выведет этот код и что возвращает каждая из функций `apply`, `also`, `let` и `run`?
 
@@ -92,13 +92,13 @@ println("$b $c $d")
 
 `class` служит шаблоном, по которому создаётся сколько угодно экземпляров, `object` задаёт синглтон, который объявляется и создаётся за один шаг, а `companion object` описывает синглтон, привязанный к классу, в котором живёт то, что в Java было бы `static`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-3803)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-is-the-difference-between-class-object-and-companion-object/)
 
 ### 14. В каком порядке выполняются companion object, инициализаторы свойств, блоки `init` и вторичный конструктор?
 
 Companion object инициализируется один раз, при первой загрузке класса; для каждого экземпляра сначала строится суперкласс, затем инициализаторы свойств и блоки `init` выполняются в порядке их появления в теле класса, а тело вторичного конструктора выполняется последним.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63802)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/in-what-order-do-the-companion-object-property-initializers-init-blocks/)
 
 ### 15. Что выведет этот код и что он говорит о `copy()` у `data class`?
 
@@ -195,16 +195,16 @@ SAM-конверсия позволяет передать лямбду туда
 
 Наследование привязывает подкласс к реализации родителя, и изменение базового класса может сломать подклассы; композиция держит зависимость за интерфейсом, а `class LoggingRepo(inner: Repo) : Repo by inner` заставляет компилятор написать за вас все пробрасывающие методы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63804)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/why-is-composition-often-preferred-over-inheritance/)
 
 ### 24. Что такое принципы SOLID? Приведите пример каждого на Android и пример нарушения.
 
 SOLID объединяет пять правил для классов, которые остаются лёгкими для изменений: единственная ответственность, открытость/закрытость, подстановка Лисков, разделение интерфейсов и инверсия зависимостей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63816)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/what-are-the-solid-principles/)
 
 ### 25. Является ли Singleton антипаттерном на Android и как держать один экземпляр без глобального `object`?
 
 Singleton сам по себе не антипаттерн, но глобальный `object`, к которому код обращается напрямую, создаёт скрытое глобальное состояние: вызывающий код его не объявляет, в тестах его не подменить, и живёт он весь процесс.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/#q-63817)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-oop/is-singleton-an-anti-pattern-on-android/)

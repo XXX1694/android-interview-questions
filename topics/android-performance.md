@@ -8,7 +8,7 @@ Profilers, leaks, ANRs, baseline profiles, R8, startup, recomposition perf. Seni
 
 An ANR (Application Not Responding) is what the system reports when the main thread stays blocked too long: about 5 seconds for an unhandled input event, about 10 seconds for a foreground `BroadcastReceiver`.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4801)
+[Full answer →](https://irbisa.com/topic/android-performance/what-is-an-anr-what-triggers-one/)
 
 ### 2. This click handler causes ANRs on a slow network, although `loadUser()` switches to `Dispatchers.IO`. Why?
 
@@ -36,13 +36,13 @@ class ProfileActivity : ComponentActivity() {
 
 `StrictMode` is a debug tool you switch on in `Application.onCreate`: its thread policy reports disk and network access on the main thread, and its VM policy reports resources that were never closed, leaked Activities and similar mistakes.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64808)
+[Full answer →](https://irbisa.com/topic/android-performance/what-is-strictmode-and-how-does-it-catch-a-disk-read-on-the-main-thread/)
 
 ### 4. What are the common causes of memory leaks on Android, and how do you find and fix them?
 
 A leak on Android is almost always something long-lived (a singleton, a static field, a running callback) still referencing a destroyed `Activity`, `Fragment` or `View`, so the whole screen can never be garbage-collected.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4802)
+[Full answer →](https://irbisa.com/topic/android-performance/what-are-the-common-causes-of-memory-leaks-on-android/)
 
 ### 5. LeakCanary reports `ProfileActivity` retained after every rotation. What in this code is holding it?
 
@@ -72,13 +72,13 @@ The lambda calls `findViewById` on the Activity, so it captures `this`, and `Ses
 
 It holds every destroyed `Activity`, `Fragment`, `ViewModel` and `Service` through a `WeakReference`, triggers a GC after a short delay, and if the reference is still not cleared it dumps the heap and finds the shortest strong reference path to the object.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64818)
+[Full answer →](https://irbisa.com/topic/android-performance/how-does-leakcanary-detect-a-leak-under-the-hood/)
 
 ### 7. How does garbage collection work on Android, and what are strong, soft, weak and phantom references?
 
 ART frees objects that can no longer be reached from GC roots (thread stacks, static fields, JNI references); the type of each reference decides whether it keeps the object alive.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64817)
+[Full answer →](https://irbisa.com/topic/android-performance/how-does-garbage-collection-work-on-android/)
 
 ### 8. This custom chart stutters while it animates, LeakCanary is silent, and the memory graph is a sawtooth. What is wrong?
 
@@ -107,13 +107,13 @@ class Sparkline(context: Context) : View(context) {
 
 `SparseArray` and `ArrayMap` keep keys and values in flat arrays and find a key by binary search, so they avoid boxing keys and per-entry node objects; they use less memory and allocate less, but lookups are O(log n), so they win for small collections (hundreds to a few thousand entries) and lose on large ones.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64822)
+[Full answer →](https://irbisa.com/topic/android-performance/why-does-android-offer-sparsearray-and-arraymap/)
 
 ### 10. Why do large bitmaps cause `OutOfMemoryError`, and how is an OOM different from a memory leak?
 
 A decoded bitmap costs width × height × bytes per pixel, whatever the file size: a 4000×3000 photo is a 2 MB JPEG but 48 MB as `ARGB_8888`. A few full-size decodes run out of memory even when nothing leaks.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64802)
+[Full answer →](https://irbisa.com/topic/android-performance/why-do-large-bitmaps-cause-outofmemoryerror/)
 
 ### 11. What are `onTrimMemory()` and `onLowMemory()`, and how should an app react to memory pressure?
 
@@ -125,37 +125,37 @@ They are memory callbacks the system sends to your `Application`, Activities and
 
 Jank is a frame that misses its display deadline (16.7 ms at 60 Hz, 8.3 ms at 120 Hz), so the screen shows the previous frame again and the user sees a stutter.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4803)
+[Full answer →](https://irbisa.com/topic/android-performance/what-is-jank-how-do-you-measure-dropped-frames/)
 
 ### 13. What is overdraw, how do you spot it, and what do you remove to reduce it?
 
 Overdraw is the GPU painting the same pixel several times in one frame (a window background, under a screen background, under a card), and on a cheap phone that wasted fill rate eats the frame budget.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64809)
+[Full answer →](https://irbisa.com/topic/android-performance/what-is-overdraw-how-do-you-spot-it/)
 
 ### 14. What are cold, warm and hot starts, and how do you measure and speed up cold start?
 
 A cold start creates the process, the `Application` and the first `Activity` from scratch; a warm start reuses a live process but recreates the Activity; a hot start only brings an existing Activity to the front. Cold start is the slowest and the one to optimise.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4806)
+[Full answer →](https://irbisa.com/topic/android-performance/what-are-cold-warm-and-hot-starts/)
 
 ### 15. What are Baseline Profiles, how do they speed up startup, and how do you prove the gain?
 
 A Baseline Profile is a list of classes and methods shipped inside the app that ART compiles ahead of time at install, so startup and the first scrolls run compiled code instead of being interpreted and JIT-compiled on the fly.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4805)
+[Full answer →](https://irbisa.com/topic/android-performance/what-are-baseline-profiles-how-do-they-speed-up-startup/)
 
 ### 16. What does R8 do to a release build, what are keep rules, and what breaks when they are wrong?
 
 R8 shrinks, optimizes and obfuscates your code (and, with `isShrinkResources`, your resources) in one pass when you build a release. Keep rules tell it which classes and members must survive unchanged because something finds them by name at runtime.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-4804)
+[Full answer →](https://irbisa.com/topic/android-performance/what-does-r8-do-to-a-release-build-what-are-keep-rules/)
 
 ### 17. How do you reduce your app's download size, and where does the weight usually come from?
 
 Ship an Android App Bundle, turn on R8 with resource shrinking, and find the heaviest parts with APK Analyzer: usually native libraries, images or one oversized dependency.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64803)
+[Full answer →](https://irbisa.com/topic/android-performance/how-do-you-reduce-your-apps-download-size/)
 
 ### 18. Users say the app drains their battery. How do you find what it does in the background and fix it?
 
@@ -167,7 +167,7 @@ Battery complaints almost always come from work the app does while nobody is loo
 
 They measure three scales: one function, one user journey, and one real user's session. Lab numbers are only meaningful on a release-like build, on a real device, compared across many runs.
 
-[Full answer →](https://irbisa.com/topic/android-performance/#q-64804)
+[Full answer →](https://irbisa.com/topic/android-performance/microbenchmark-macrobenchmark-and-jankstats/)
 
 ### 20. Your main thread finishes its frame work in 5 ms and users still see stutter at 120 Hz. What else is inside the frame budget?
 

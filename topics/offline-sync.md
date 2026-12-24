@@ -121,7 +121,7 @@ Order by something the server controls or by causality you can prove (a server s
 
 Never blindly upsert a row that has pending ops: store the server row as the new base and replay the pending ops on top of it, so the screen shows server state plus the user's unsent intent.
 
-[Full answer →](https://irbisa.com/topic/offline-sync/#q-68419)
+[Full answer →](https://irbisa.com/topic/offline-sync/a-delta-pull-arrives-while-the-users-edits-to-the-same-rows-are-still/)
 
 ### 15. Find the bug: a user edits a note while sync is running, and the server sometimes keeps an older title even though the note shows as synced.
 

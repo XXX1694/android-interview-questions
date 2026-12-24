@@ -8,19 +8,19 @@ TalkBack, contentDescription, semantics в Compose, plurals, язык прило
 
 Доступность означает, что любую задачу в приложении можно выполнить, не видя экрана, без точных касаний и при крупном шрифте: подписанные контролы, понятный порядок фокуса, зоны касания 48dp, достаточный контраст и масштабируемый текст.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/#q-69118)
+[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/what-does-making-an-android-app-accessible-involve/)
 
 ### 2. Что такое `contentDescription` и как подписать кнопку-иконку в Compose и во View?
 
 `contentDescription` задаёт текст, который TalkBack читает для элемента без видимого текста. Кнопке-иконке нужна одна короткая строка из ресурсов, называющая действие: на `Icon` в Compose или `android:contentDescription` на `ImageButton`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/#q-69101)
+[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/what-is-contentdescription-and-how-do-you-label-an-icon-only-button-in-compose/)
 
 ### 3. Как локализовать Android-приложение и что в нём должно быть с самого начала, чтобы его можно было перевести?
 
 Все строки, которые видит пользователь, держите в `res/values/strings.xml`, переводы кладите в папки `values-<язык>`, а грамматику отдайте ресурсам: позиционные плейсхолдеры, `<plurals>`, разметка через `start`/`end`, форматирование с учётом локали и поддержка per-app language.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/#q-69117)
+[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/how-do-you-localize-an-android-app/)
 
 ### 4. Как скрыть от TalkBack декоративный элемент или целое поддерево в Compose и во View?
 
@@ -38,7 +38,7 @@ TalkBack, contentDescription, semantics в Compose, plurals, язык прило
 
 `mergeDescendants` превращает поддерево в одну остановку фокуса, `clearAndSetSemantics` целиком его заменяет, `stateDescription` переименовывает произносимое состояние («Подписан» вместо «вкл.»), а `role` говорит, что это за контрол.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/#q-69103)
+[Полный ответ →](https://irbisa.com/ru/topic/android-accessibility-localization/in-compose-what-do-mergedescendants-clearandsetsemantics-statedescription/)
 
 ### 7. Что TalkBack озвучит для этой строки настроек и как это исправить?
 

@@ -14,7 +14,7 @@ CI собирает и тестирует каждое изменение; conti
 
 Мобильный пайплайн на самом деле состоит из двух пайплайнов: быстрого, который обязан успеть, пока ревьюер смотрит PR, и медленного, которому можно и час.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-cicd/#q-5301)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-cicd/what-does-a-ci-cd-pipeline-for-a-mobile-app-look-like-from-lint-to-store-upload/)
 
 ### 3. Что такое Fastlane и что он автоматизирует?
 

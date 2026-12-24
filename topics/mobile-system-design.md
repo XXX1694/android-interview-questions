@@ -20,7 +20,7 @@ Two screens hold two copies of the same post, so the like updates one copy and t
 
 Debounce the input, cancel the previous request when a new query arrives, and show local results while the network catches up. That keeps the screen responsive and sends the backend one request per pause, not one per keystroke.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-65106)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-do-you-design-search-as-you-type-so-it-stays-responsive-without-hammering/)
 
 ### 4. Product wants every screen fresh, and the app still fires forty requests on cold start. How do you decide what to cache and for how long?
 
@@ -56,37 +56,37 @@ You cannot retire a shipped mobile build, so every API change must stay compatib
 
 Read the feed only from the local database, request the next page a few rows before the end with one request in flight, de-duplicate by id, and persist the pages and the cursor, so scrolling never stops and rotation or process death costs nothing.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-5102)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-would-you-design-the-feed-screen-of-an-instagram-like-app-so-scrolling/)
 
 ### 10. How do you run feature flags and remote config in a large app without ending up with hundreds of stale branches?
 
 A feature flag is a switch that turns code on or off without a release, and the danger is that flags pile up: every flag needs an owner, an expiry date and a planned deletion.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-5104)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-do-you-run-feature-flags-and-remote-config-in-a-large-app-without-ending-up/)
 
 ### 11. Design an in-app cache with memory and disk layers: how do you implement LRU eviction, size limits and thread safety?
 
 Two tiers behind one interface: a small in-memory LRU bounded by bytes, not by entry count, and a larger disk LRU; reads go memory → disk → network and promote on a hit. LRU itself is a hash map plus a doubly linked list, which `LinkedHashMap` with `accessOrder = true` already is.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-65116)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/design-an-in-app-cache-with-memory-and-disk-layers/)
 
 ### 12. How would you design an offline-first app: local source of truth, sync on an unreliable network, and conflict handling?
 
 The UI reads only the local database and the network only refreshes it. Writes land locally first and go into an outbox that a background worker drains, and the server, not the client, detects conflicts by comparing versions.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-5101)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-would-you-design-an-offline-first-app/)
 
 ### 13. How would you design a chat app like WhatsApp: transport, delivery states, the offline queue and message history?
 
 The local database is the source of truth for the screen, a WebSocket delivers live events, REST pages the history, and every outgoing message gets a client id so it shows at once and is matched with the server copy when the ack arrives.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-5103)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-would-you-design-a-chat-app-like-whatsapp/)
 
 ### 14. How would you design an image-loading library like Coil or Glide?
 
 A request pipeline: key → memory cache → disk cache → network, then decode at the target size off the main thread, all tied to the view's lifecycle so a recycled row cancels its old request. Most of the design is about memory and cancellation, not the download.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-65115)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-would-you-design-an-image-loading-library-like-coil-or-glide/)
 
 ### 15. Design a vertical short-video feed like TikTok or Reels: prefetching, a pool of players, caching segments, and starting playback instantly on swipe.
 
@@ -110,7 +110,7 @@ Split it into a typed API layer that builds immutable requests, a chain of inter
 
 A typed `track()` that only appends to a local queue; a separate uploader batches by count or time, survives process death and fans out to vendor adapters behind your own interface. Callers never touch a vendor SDK, so swapping one or scrubbing PII is a change in one place.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-5105)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/design-an-analytics-and-logging-sdk-for-the-app/)
 
 ### 19. When is server-driven UI worth it, and what goes wrong when a team takes it too far?
 
@@ -128,4 +128,4 @@ Split it into publishing your own location and watching other people's: publish 
 
 Make each feature a pair of modules that talks to others only through small `api` modules and a few shared core modules, with the `:app` shell wiring everything through DI and navigation. The goal is team ownership and a small blast radius; build speed follows from a wide, shallow graph.
 
-[Full answer →](https://irbisa.com/topic/mobile-system-design/#q-65111)
+[Full answer →](https://irbisa.com/topic/mobile-system-design/how-would-you-structure-a-super-app-where-a-dozen-teams-ship-features-into-one/)

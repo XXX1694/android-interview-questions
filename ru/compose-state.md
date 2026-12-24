@@ -24,19 +24,19 @@ fun Counter() {
 
 `mutableStateOf(value)` создаёт наблюдаемый `MutableState<T>`: когда composable читает `.value`, Compose запоминает это чтение, а когда кто-то записывает новое значение, все composable, которые его читали, ставятся в очередь на рекомпозицию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-4202)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/what-is-mutablestateof-and-how-does-changing-it-trigger-recomposition/)
 
 ### 3. Чем `remember` отличается от `rememberSaveable`: что переживает рекомпозицию, поворот экрана и смерть процесса?
 
 `remember` сохраняет значение только между рекомпозициями; `rememberSaveable` дополнительно записывает его в saved instance state, поэтому оно переживает смену конфигурации и смерть процесса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-4201)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/what-is-the-difference-between-remember-and-remembersaveable/)
 
 ### 4. Что такое state hoisting, чем stateful-composable отличается от stateless и где должно жить состояние?
 
 State hoisting (подъём состояния) выносит стейт из composable в вызывающий код: composable становится stateless и получает текущее `value` и колбэк `onValueChange`, а stateful-composable сам владеет стейтом через `remember`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-4203)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/what-is-state-hoisting-what-is-the-difference-between-stateful-and-stateless/)
 
 ### 5. Диалог держит `remember { mutableStateOf(initialName) }`, родитель передаёт новое имя, а поле показывает старое. Почему?
 
@@ -61,19 +61,19 @@ fun NameDialog(initialName: String, onSave: (String) -> Unit) {
 
 ViewModel отдаёт `StateFlow<UiState>`, а экран читает его через `collectAsStateWithLifecycle()`, который собирает значения, только пока жизненный цикл не ниже `STARTED`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-4204)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/how-do-you-connect-a-viewmodels-stateflow-to-compose/)
 
 ### 7. Почему добавление элемента в `MutableList` внутри `mutableStateOf` не обновляет экран и что меняют `mutableStateListOf` или новый список?
 
 Snapshot-стейт отслеживает ссылку, которую хранит, а не то, что происходит внутри объекта: `list.add(x)` оставляет тот же экземпляр, поэтому записи в стейт не происходит и ни один читатель не инвалидируется.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-64210)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/why-does-adding-an-item-to-a-mutablelist-held-in-mutablestateof-not-update/)
 
 ### 8. Что такое `derivedStateOf` и какую проблему он решает?
 
 `derivedStateOf { ... }` создаёт стейт, вычисляемый из другого стейта, который уведомляет читателей только при изменении результата, а не при каждом изменении входных данных.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-64215)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/what-is-derivedstateof-and-what-problem-does-it-solve/)
 
 ### 9. Найдите баг: поле поиска фильтрует список правильно, но после обновления данных родителем список остаётся прежним.
 
@@ -104,7 +104,7 @@ fun ProductList(products: List<Product>, maxPrice: Int) {
 
 Под side effect (побочным эффектом) понимают всё, что меняет мир за пределами composable; так как тело composable может перезапуститься в любой момент, эффекты идут через effect-API, которые запускаются, перезапускаются и убираются синхронно с композицией.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-4205)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/what-are-side-effects-in-compose/)
 
 ### 11. Эта кнопка должна показывать снекбар по нажатию, но код не компилируется. Почему и что выбрать: `LaunchedEffect` или `rememberCoroutineScope`?
 
@@ -152,7 +152,7 @@ fun SplashScreen(onTimeout: () -> Unit) {
 
 `CompositionLocal` неявно передаёт значение всему, что ниже провайдера; это правильно для окружающего контекста вроде темы или плотности экрана и неправильно для данных, о которых сам экран.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-64202)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/when-is-a-compositionlocal-the-right-way-to-get-a-value-down-the-tree/)
 
 ### 15. Когда вы пишете обычный класс-state holder с фабрикой `rememberXState()` вместо того, чтобы держать стейт во ViewModel?
 
@@ -205,4 +205,4 @@ fun FavouriteRow(item: Item, onToggle: (Long) -> Unit) {
 
 Стейт Compose живёт в снапшотах (изолированных версионированных представлениях всех объектов стейта), которые дают каждому читателю согласованную картину и делают группу записей похожей на транзакцию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-state/#q-64205)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-state/how-does-the-snapshot-system-under-compose-state-work/)

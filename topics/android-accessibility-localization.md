@@ -8,19 +8,19 @@ TalkBack, contentDescription, Compose semantics, plurals, per-app language, RTL,
 
 Accessibility means every task in the app can be finished without seeing the screen, without precise touch and at large text sizes: labelled controls, a sensible focus order, 48dp touch targets, enough contrast and text that scales.
 
-[Full answer →](https://irbisa.com/topic/android-accessibility-localization/#q-69118)
+[Full answer →](https://irbisa.com/topic/android-accessibility-localization/what-does-making-an-android-app-accessible-involve/)
 
 ### 2. What is `contentDescription`, and how do you label an icon-only button in Compose and in Views?
 
 `contentDescription` is the text TalkBack reads for an element that has no visible text. An icon-only button needs one short string resource that names the action: on the `Icon` in Compose, or `android:contentDescription` on an `ImageButton`.
 
-[Full answer →](https://irbisa.com/topic/android-accessibility-localization/#q-69101)
+[Full answer →](https://irbisa.com/topic/android-accessibility-localization/what-is-contentdescription-and-how-do-you-label-an-icon-only-button-in-compose/)
 
 ### 3. How do you localize an Android app, and what does a translation-ready app need from the start?
 
 Keep every user-facing string in `res/values/strings.xml`, put translations into `values-<language>` folders, and let resources handle the grammar: positional placeholders, `<plurals>`, `start`/`end` layouts, locale-aware formatting and per-app language support.
 
-[Full answer →](https://irbisa.com/topic/android-accessibility-localization/#q-69117)
+[Full answer →](https://irbisa.com/topic/android-accessibility-localization/how-do-you-localize-an-android-app/)
 
 ### 4. How do you hide a decorative element or a whole subtree from TalkBack, in Compose and in Views?
 
@@ -38,7 +38,7 @@ Give every control a 48x48dp touch target with 8dp between targets, and keep bod
 
 `mergeDescendants` turns a subtree into one focus stop, `clearAndSetSemantics` replaces it outright, `stateDescription` renames the spoken state ("Subscribed" instead of "on"), and `role` says what kind of control it is.
 
-[Full answer →](https://irbisa.com/topic/android-accessibility-localization/#q-69103)
+[Full answer →](https://irbisa.com/topic/android-accessibility-localization/in-compose-what-do-mergedescendants-clearandsetsemantics-statedescription/)
 
 ### 7. What does TalkBack announce for this settings row, and how do you fix it?
 

@@ -8,7 +8,7 @@ Compose для iOS/desktop/web, ресурсы, навигация, мост с 
 
 Compose Multiplatform (CMP) представляет собой сборку Jetpack Compose от JetBrains для не-Android-таргетов: iOS, desktop на JVM и web на Wasm. Знакомые composable-API (`Column`, `Row`, `Modifier`, Material 3) здесь ровно те же самые.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/#q-5001)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/what-is-compose-multiplatform-and-how-does-it-relate-to-jetpack-compose/)
 
 ### 2. Jetpack Compose называют Android-тулкитом для UI. Как тогда тот же исходник вообще рисуется на iOS, из каких слоёв всё состоит?
 
@@ -53,7 +53,7 @@ Android-only здесь три вещи: класс `R` вместе с функ
 
 Есть два механизма, и выбор зависит от того, насколько зафиксирован список таргетов: `expect`/`actual` на composable-функции либо composable-слот, который заполняет точка входа платформы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/#q-65008)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/a-shared-screen-needs-a-real-webview-on-android-and-ios-and-a-link-on-desktop/)
 
 ### 7. Как встроить настоящую нативную вью (MapKit, AVPlayer, WebView) в экран Compose Multiplatform?
 
@@ -120,13 +120,13 @@ Compose Multiplatform отображает информацию о безопа�
 
 Опишите нарисованное и склейте то, что читается как одно целое: `semantics { contentDescription = ... }` на `Canvas`, `semantics(mergeDescendants = true)` на карточке. Compose отдаёт VoiceOver и TalkBack только дерево семантики, поэтому чего в нём нет, того для скринридера не существует.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/#q-65007)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/voiceover-reads-your-shared-screen-as-a-pile-of-unlabelled-fragments-and-skips/)
 
 ### 13. Как настроить быстрый цикл правок для общего Compose UI: превью в `commonMain`, hot reload и где всё ещё нужен Xcode?
 
 Превьюйте stateless-composable из `commonMain`, итерируйтесь на desktop-таргете с Compose Hot Reload, а Xcode открывайте, чтобы проверить поведение на iOS, а не чтобы верстать. Код вёрстки одинаков на всех таргетах, поэтому правьте на самом быстром.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/#q-65009)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-multiplatform/how-do-you-set-up-a-fast-edit-loop-for-shared-compose-ui/)
 
 ### 14. Какие Gradle-плагины подключает модуль Compose Multiplatform и почему обновление Kotlin ломает сборку?
 

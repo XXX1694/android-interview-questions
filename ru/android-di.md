@@ -8,37 +8,37 @@ Hilt, Dagger, Koin, scope-ы, модули, тестируемость. Middle �
 
 Внедрение зависимостей (DI) означает, что класс получает свои зависимости снаружи, обычно через конструктор, а не создаёт их сам и не достаёт из глобального объекта.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4701)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/what-is-dependency-injection/)
 
 ### 2. Внедрение через конструктор или через поля: что вы предпочитаете и почему Hilt в Activity и Fragment использует поля?
 
 Внедрение через конструктор служит вариантом по умолчанию: объект просто не может существовать без своих зависимостей. Activity и Fragment создаёт система через конструктор без аргументов, поэтому Hilt приходится присваивать `@Inject`-поля уже после создания.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64702)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/constructor-or-field-injection/)
 
 ### 3. Что делают `@Inject`, `@Module`, `@Provides` и `@Component` в Dagger и когда на самом деле строится граф?
 
 `@Inject` помечает конструкторы, которые Dagger может вызывать, `@Module` с `@Provides` собирает типы, которые сам он создать не может, а `@Component` помечает интерфейс, который Dagger реализует, чтобы связать одно с другим; граф проверяется при компиляции, а экземпляры создаются лениво во время выполнения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64715)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/what-do-inject-module-provides-and-component-do-in-dagger/)
 
 ### 4. Что такое Hilt и что он добавляет поверх Dagger 2?
 
 Hilt представляет собой DI-библиотеку Google для Android: Dagger 2 с заранее заданным деревом компонентов, привязанным к жизненным циклам Android, поэтому вы ставите аннотации на классы, а не пишете и связываете компоненты сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4702)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/what-is-hilt-and-what-does-it-add-on-top-of-dagger-2/)
 
 ### 5. Когда использовать `@Binds` вместо `@Provides` и можно ли держать их в одном модуле?
 
 `@Binds` говорит Dagger, что один тип удовлетворяется уже существующим биндингом другого типа, поэтому генерируется только псевдоним; `@Provides` выполняет тело функции, которое написали вы. Оба умещаются в одном модуле, если `@Provides` лежит в `companion object`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64701)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/when-do-you-use-binds-instead-of-provides/)
 
 ### 6. Как скоупы Hilt соответствуют времени жизни компонентов и почему не стоит скоупить всё подряд?
 
 Скоуп делает биндинг одним экземпляром на экземпляр своего компонента, так что выбор скоупа равносилен утверждению о том, сколько живёт объект; биндинги без скоупа создаются заново в каждой точке внедрения, и это правильное поведение по умолчанию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4703)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/how-do-hilt-scopes-map-to-component-lifetimes/)
 
 ### 7. Memory Profiler показывает три живых экземпляра `OkHttpClient`, хотя этот модуль предоставляет всего один. Что пошло не так?
 
@@ -106,7 +106,7 @@ class ProfileViewModel @Inject constructor(
 
 `@Qualifier` говорит Dagger, какой из нескольких биндингов одного типа вы имеете в виду, а мультибиндинг собирает много биндингов в один `Set` или `Map`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4704)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/what-are-qualifier-and-multibindings-intoset-intomap-for-with-a-practical/)
 
 ### 11. Тест репозитория сжигает реальные секунды и падает по таймауту на медленном CI, потому что репозиторий жёстко использует `Dispatchers.IO`. Как перестроить его через DI?
 
@@ -118,7 +118,7 @@ class ProfileViewModel @Inject constructor(
 
 Значение, известное только в рантайме, не может быть биндингом, поэтому оно приходит через `SavedStateHandle` или через assisted-фабрику.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64703)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/a-detail-screens-viewmodel-needs-the-orderid-it-was-opened-with/)
 
 ### 13. Что дают `Provider<T>` и `Lazy<T>` по сравнению с прямым внедрением `T`?
 
@@ -181,7 +181,7 @@ object NetworkModule {
 
 У Hilt есть отдельная интеграция для воркеров и запасной выход `@EntryPoint` для всего остального.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64705)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/how-do-you-inject-into-a-class-hilt-does-not-own-such-as-a-workmanager-worker/)
 
 ### 17. Сборка падает с `[Dagger/MissingBinding]` для `PaymentGateway`. Как читать эту ошибку и искать причину?
 
@@ -193,25 +193,25 @@ Dagger дошёл до типа, для которого у него нет ре
 
 В unit-тестах Hilt не нужен: вызывайте конструкторы с фейками; в инструментальных и Robolectric-тестах используйте `@HiltAndroidTest` с `@TestInstallIn`, `@UninstallModules` или `@BindValue`, чтобы подменить биндинги.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4705)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/how-do-you-replace-dependencies-with-fakes-in-tests-when-the-app-uses-hilt/)
 
 ### 19. Hilt или Koin: в чём реальная разница и когда что выбирать?
 
 Hilt строит и проверяет весь граф при компиляции; Koin разрешает зависимости в рантайме из реестра: это проще настроить, но отсутствующий биндинг переезжает из сборки в работающее приложение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-4706)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/hilt-or-koin-what-actually-differs-and-when-would-you-choose-each/)
 
 ### 20. Вы никогда не писали класс `Hilt_MainActivity`, но он появляется в стектрейсах. Что на самом деле генерируют Hilt и Dagger при сборке?
 
 Dagger пишет фабрику на каждый биндинг и реализации компонентов, а Gradle-плагин Hilt переписывает каждый класс с `@AndroidEntryPoint` так, чтобы он наследовал сгенерированный базовый класс `Hilt_`, который и выполняет внедрение. В рантайме ничего не разрешается через рефлексию.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64713)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/you-never-wrote-a-class-called-hilt-mainactivity-yet-it-shows-up-in-stack/)
 
 ### 21. Сабкомпоненты или зависимости компонентов: чем они отличаются внутри и что подходит многомодульному приложению?
 
 Сабкомпонент генерируется внутри родителя и наследует все его биндинги; зависимость компонента представляет собой отдельно сгенерированный компонент, который видит только то, что родитель явно открывает через provision-методы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64716)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/subcomponents-or-component-dependencies/)
 
 ### 22. После выхода и входа под другим пользователем приложение на мгновение показывает заказы предыдущего. При чём тут DI-граф?
 
@@ -229,4 +229,4 @@ Hilt собирает все `@InstallIn`-модули и entry points из clas
 
 Издержки Dagger: время сборки, кодогенератор, ориентированный на Java, и слой Hilt только для Android; Metro (плагин компилятора Kotlin) и kotlin-inject (KSP) сохраняют проверку на этапе компиляции, но работают внутри тулчейна Kotlin и поддерживают мультиплатформу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-di/#q-64718)
+[Полный ответ →](https://irbisa.com/ru/topic/android-di/what-does-dagger-cost-a-large-kotlin-codebase/)

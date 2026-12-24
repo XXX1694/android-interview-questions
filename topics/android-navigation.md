@@ -8,7 +8,7 @@ Navigation Component, Safe Args, type-safe routes, deep links, back stack, predi
 
 The `NavHost` registers an `OnBackPressedCallback` that is enabled while its back stack holds more than one entry, so Back pops the NavController's stack first; only at the start destination does Back fall through and finish the Activity.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68001)
+[Full answer →](https://irbisa.com/topic/android-navigation/in-a-single-activity-app-with-a-navhost-what-happens-when-the-user-presses-back/)
 
 ### 2. What is the difference between Up and Back?
 
@@ -20,7 +20,7 @@ Back is chronological: it reverses the user's last step and can leave your app. 
 
 An argument is a copy frozen into a `Bundle` at navigation time, so a whole object goes stale, eats into the saved-state size limit and cannot come from a deep link. Pass the id and let the screen load current data from the repository.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68003)
+[Full answer →](https://irbisa.com/topic/android-navigation/why-should-you-pass-an-id-rather-than-the-whole-object-as-a-navigation-argument/)
 
 ### 4. Why do you wrap an `AlertDialog` in a `DialogFragment`, and what happens to a plain dialog when the screen rotates?
 
@@ -32,7 +32,7 @@ A plain `AlertDialog` belongs to the Activity's window, so rotation destroys it 
 
 For XML graphs the Safe Args Gradle plugin generates `Directions` and `Args` classes from `<argument>` tags; since Navigation 2.8 you can instead declare a `@Serializable` route class, navigate with an instance of it and read it back with `toRoute()`. Both end up in a `Bundle`.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68002)
+[Full answer →](https://irbisa.com/topic/android-navigation/how-do-you-pass-arguments-between-destinations/)
 
 ### 6. What do `popUpTo`, `inclusive` and `launchSingleTop` do, and how do you remove the login flow from the back stack after sign-in?
 
@@ -44,7 +44,7 @@ For XML graphs the Safe Args Gradle plugin generates `Directions` and `Args` cla
 
 A nested graph groups destinations into a flow with its own start destination, and it sits on the back stack as an entry of its own. Using that entry as the `ViewModelStoreOwner` gives every screen of the flow one shared ViewModel, cleared when the flow is popped.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68005)
+[Full answer →](https://irbisa.com/topic/android-navigation/what-is-a-nested-navigation-graph/)
 
 ### 8. How do you return a result from a destination to the previous one?
 
@@ -139,13 +139,13 @@ Nothing stops a second tap: during the exit transition the list is still on scre
 
 When a deep link starts a new task, Navigation builds the back stack from the graph hierarchy: the start destination of each parent graph. Put `OrderDetail` in a nested graph whose start destination is `OrderList`, and Back goes to the list.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68009)
+[Full answer →](https://irbisa.com/topic/android-navigation/a-notification-deep-link-opens-order-detail-and-back-goes-to-home-or-leaves/)
 
 ### 14. What is the difference between a deep link and an Android App Link, and how is an App Link verified?
 
 A deep link is any URI your intent filter matches, so the user may get a chooser. An App Link is an `https` link with `android:autoVerify="true"` that the system verifies against your domain's `assetlinks.json` and then opens straight in your app.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68018)
+[Full answer →](https://irbisa.com/topic/android-navigation/what-is-the-difference-between-a-deep-link-and-an-android-app-link/)
 
 ### 15. A `NavBackStackEntry` is a `LifecycleOwner`, a `ViewModelStoreOwner` and a `SavedStateRegistryOwner`. What does that mean for screen-scoped state?
 
@@ -157,7 +157,7 @@ Each destination on the stack gets its own lifecycle, ViewModel store and saved 
 
 Single Activity is the default: one `NavHost` owns the whole back stack, so transitions, shared ViewModels and deep links live in one place. A second Activity is worth it only where a task or window boundary is the point.
 
-[Full answer →](https://irbisa.com/topic/android-navigation/#q-68012)
+[Full answer →](https://irbisa.com/topic/android-navigation/single-activity-or-multiple-activities/)
 
 ### 17. What is predictive back, and what do you change in an existing app to support it?
 

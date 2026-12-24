@@ -8,13 +8,13 @@ Retrofit, OkHttp, interceptors, kotlinx.serialization, error handling. Middle ·
 
 OkHttp is the HTTP client that actually moves the bytes; Retrofit sits on top of it and turns an annotated Kotlin interface into typed calls that OkHttp executes.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4501)
+[Full answer →](https://irbisa.com/topic/android-networking/what-are-retrofit-and-okhttp/)
 
 ### 2. What do `@Path`, `@Query`, `@Body`, `@Field`, `@Header` and `@Url` do in a Retrofit interface?
 
 They tell Retrofit where each argument goes in the HTTP request (the URL path, the query string, the body, a form field or a header), while `@Url` replaces the whole URL.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64515)
+[Full answer →](https://irbisa.com/topic/android-networking/what-do-path-query-body-field-header-and-url-do-in-a-retrofit-interface/)
 
 ### 3. `execute()`, `enqueue()` or a `suspend` function in Retrofit: which thread does each run on, and does a `suspend` call need `withContext(Dispatchers.IO)`?
 
@@ -38,13 +38,13 @@ You observe connectivity with a `ConnectivityManager` network callback, but you 
 
 HTTP/1.1 carries one request at a time per connection, HTTP/2 multiplexes many streams over one TLS connection, and HTTP/3 does the same over QUIC on UDP; OkHttp speaks HTTP/1.1 and HTTP/2, but not HTTP/3.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64519)
+[Full answer →](https://irbisa.com/topic/android-networking/what-changes-for-an-android-client-between-http-1-1-http-2-and-http-3/)
 
 ### 7. What does `retrofit.create()` return when you never wrote an implementation, and what do converters and call adapters do?
 
 It returns a `java.lang.reflect.Proxy` implementing your interface: every method call goes to one handler that parses that method's annotations once, builds an OkHttp request, and uses a converter for the body and a call adapter for the return type.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64512)
+[Full answer →](https://irbisa.com/topic/android-networking/what-does-retrofit-create-return-when-you-never-wrote-an-implementation/)
 
 ### 8. Find the bug: every request from this repository is slow, even when the server itself answers in 20 ms.
 
@@ -95,13 +95,13 @@ Retrofit resolves the annotation path against `baseUrl` the way a browser resolv
 
 It generates serializers at compile time, so it respects Kotlin nullability and default values, needs no reflection or R8 keep rules and works in multiplatform code; for a foreign API you make the `Json` instance tolerant of extra, missing and unexpected values.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64501)
+[Full answer →](https://irbisa.com/topic/android-networking/why-is-kotlinx-serialization-preferred-over-gson-in-kotlin/)
 
 ### 11. What is the difference between application and network interceptors in OkHttp, and where do logging and common headers go?
 
 Both implement `Interceptor`, but an application interceptor runs once per call on the logical request, while a network interceptor runs on every real round trip (each redirect and retry) and sees the request as it goes on the wire.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4502)
+[Full answer →](https://irbisa.com/topic/android-networking/what-is-the-difference-between-application-and-network-interceptors-in-okhttp/)
 
 ### 12. After this interceptor was added, every call fails with `IllegalStateException: closed`. Why, and how should it log the body?
 
@@ -152,7 +152,7 @@ val client = OkHttpClient.Builder()
 
 A throwing `suspend` call fails in three different ways: `IOException` (no connection, timeout), `HttpException` (the server answered non-2xx) and `SerializationException` (the body does not match the model), and the repository maps each to a domain error once.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4503)
+[Full answer →](https://irbisa.com/topic/android-networking/how-do-you-tell-network-failures-http-errors-and-parsing-errors-apart/)
 
 ### 15. The user leaves the screen while a Retrofit `suspend` call is in flight: what happens to the HTTP call, and is a cancelled POST rolled back?
 
@@ -184,49 +184,49 @@ OkHttp has connect, read, write and call timeouts; on its own it only retries a 
 
 Use OkHttp's `Authenticator`: it is called only when the server answers 401, returns the request to retry with the new token (or `null` to give up), and OkHttp replays it for you; a refresh hidden in an interceptor easily loops or races.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64516)
+[Full answer →](https://irbisa.com/topic/android-networking/how-do-you-refresh-an-expired-access-token-and-retry-the-failed-call/)
 
 ### 18. How does HTTP caching work in OkHttp, and can it serve data when the device is offline?
 
 OkHttp has an opt-in disk cache (`Cache(dir, maxSize)` on the client) that follows standard HTTP caching (`Cache-Control`, `ETag` revalidation) and serves stale responses offline only for requests sent with `only-if-cached`.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4504)
+[Full answer →](https://irbisa.com/topic/android-networking/how-does-http-caching-work-in-okhttp/)
 
 ### 19. How do you upload a file with Retrofit, and how do you report upload progress?
 
 Mark the method `@Multipart` and pass the file as a `MultipartBody.Part` built from a streaming `RequestBody`; progress comes from wrapping that body and counting bytes as OkHttp writes them.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4505)
+[Full answer →](https://irbisa.com/topic/android-networking/how-do-you-upload-a-file-with-retrofit/)
 
 ### 20. A list of remote images scrolls badly and memory keeps climbing: what does an image loader like Coil do for you, and what is still on you?
 
 An image loader downloads off the main thread, decodes the bitmap at the size you display rather than the source size, keeps memory and disk caches, and cancels a request when its item leaves the screen.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64505)
+[Full answer →](https://irbisa.com/topic/android-networking/a-list-of-remote-images-scrolls-badly-and-memory-keeps-climbing/)
 
 ### 21. Offset or cursor pagination: which do you pick, and how does Paging 3 with `RemoteMediator` load the pages?
 
 Cursor pagination is the safe default for a feed that changes, because offset pages shift when rows are inserted; Paging 3 loads pages through a `PagingSource`, and `RemoteMediator` writes network pages into Room so the list also works offline.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64504)
+[Full answer →](https://irbisa.com/topic/android-networking/offset-or-cursor-pagination/)
 
 ### 22. How do you test the network layer without a real server?
 
 Run Retrofit against `MockWebServer` (a real HTTP server on localhost), so OkHttp, your interceptors, the converter and the error mapping all execute, and assert both the request your client sent and how it handled the scripted reply.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64503)
+[Full answer →](https://irbisa.com/topic/android-networking/how-do-you-test-the-network-layer-without-a-real-server/)
 
 ### 23. REST, GraphQL or gRPC for a mobile client: what are the trade-offs?
 
 REST is the simple, cache-friendly default; GraphQL lets a screen fetch exactly the fields it needs in one round trip; gRPC brings strict Protobuf contracts, compact binary payloads and streaming, at the cost of tooling and HTTP caching.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-64517)
+[Full answer →](https://irbisa.com/topic/android-networking/rest-graphql-or-grpc-for-a-mobile-client/)
 
 ### 24. WebSocket, Server-Sent Events, long polling or push: how do you choose the real-time transport for an Android app?
 
 WebSocket for two-way traffic such as chat, SSE for a one-way stream from the server, long polling only as a fallback, and FCM for anything that must reach the device while the app is not running.
 
-[Full answer →](https://irbisa.com/topic/android-networking/#q-4506)
+[Full answer →](https://irbisa.com/topic/android-networking/websocket-server-sent-events-long-polling-or-push/)
 
 ### 25. A 400 MB download runs out of memory on some phones and restarts from zero whenever the connection drops: how do you stream it to disk and resume?
 

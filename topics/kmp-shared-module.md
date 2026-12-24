@@ -33,13 +33,13 @@ It builds a new `HttpClient` on every call and never closes it, so each request 
 
 `HttpClient` is only an API surface; the HTTP work is done by a per-platform engine, and its artifact must be declared in each platform source set.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68701)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/the-shared-ktor-client-compiles-fine-but-throws-on-ios-only-as-soon/)
 
 ### 4. A gateway returns an HTML 502 and the shared client blows up inside `body<User>()`. How is JSON wired into Ktor, and where does that failure belong?
 
 `body<T>()` only deserializes; deciding that a response is an error is a separate job that Ktor does not do by default, so a 502 has to become a typed error before any parsing.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68703)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/a-gateway-returns-an-html-502-and-the-shared-client-blows-up-inside-body-user/)
 
 ### 5. Find the bug: after the API moved to `/v2`, the feed still loads but every profile request gets a 404.
 
@@ -87,13 +87,13 @@ It prints `{"amount":5,"note":"sale"}`: `currency` is dropped because it equals 
 
 Install Ktor's `Auth` plugin with a `bearer { }` provider: `loadTokens` supplies the stored pair, and on a 401 Ktor calls `refreshTokens`, retries the request once with the new token, and passes the 401 through if refresh returns `null`.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68719)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/how-do-you-attach-a-bearer-token-in-the-shared-ktor-client-and-refresh/)
 
 ### 8. A feed mixes post, ad and banner objects under one `type` key. How do you decode that with kotlinx.serialization in shared code?
 
 Model it as a `@Serializable sealed` hierarchy: the compiler plugin registers the subclasses for you, and `Json` writes and reads a class discriminator (`type` by default) to tell them apart.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68704)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/a-feed-mixes-post-ad-and-banner-objects-under-one-type-key/)
 
 ### 9. A SQLDelight query that is instant in a JVM test drops frames on device. What does each platform's driver do, and where does that query run?
 
@@ -111,7 +111,7 @@ A `.sq` file describes the schema a *fresh* install gets; upgrading an existing 
 
 `asFlow()` registers a `Query.Listener` for the tables the query reads, and SQLDelight notifies those listeners only when a write goes through the generated API on the same driver.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68707)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/a-list-backed-by-a-sqldelight-query-never-refreshes-after-a-write/)
 
 ### 12. Your Koin modules live in `commonMain`. How does the iOS app start that graph, and how does Swift pull a repository out of it?
 
@@ -123,19 +123,19 @@ Swift never talks to Koin directly: you start the container from a top-level Kot
 
 A container buys you lifetimes, one override point, and a lookup the iOS side can call without spelling out a twelve-argument constructor; until you need those, hand-written factories are a legitimate DI story and cheaper to read.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68709)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/your-shared-module-wires-everything-in-one-object-of-factory-functions/)
 
 ### 14. Where does the auth token live in a KMP app: in multiplatform-settings, or behind your own interface over Keychain and the Keystore?
 
 `multiplatform-settings` is the right default for preferences and the wrong home for a token, because the guarantees a secret needs cannot be expressed by `putString(key, value)`.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68710)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/where-does-the-auth-token-live-in-a-kmp-app/)
 
 ### 15. Your `expect` declarations have grown past a dozen and every new target means another folder of `actual`s. When is expect/actual the wrong tool?
 
 `expect`/`actual` is a compile-time switch with no seam: it binds one name to exactly one implementation per target, so anything you might want to fake, configure or swap belongs behind an interface instead.
 
-[Full answer →](https://irbisa.com/topic/kmp-shared-module/#q-68711)
+[Full answer →](https://irbisa.com/topic/kmp-shared-module/your-expect-declarations-have-grown-past-a-dozen-and-every-new-target-means/)
 
 ### 16. You add a `watchosArm64` target and code that compiled yesterday in `appleMain` stops building. Where do source sets like `iosMain` and `appleMain` come from?
 

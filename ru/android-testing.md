@@ -8,25 +8,25 @@ JUnit, MockK, Turbine, Robolectric, Espresso, тесты Compose UI, прави�
 
 Unit-тесты в `src/test` выполняются на JVM вашего компьютера за миллисекунды; инструментальные тесты из `src/androidTest` собираются в отдельный APK и запускаются на устройстве или эмуляторе, где есть настоящий фреймворк. UI-тесты обычно представляют собой инструментальные тесты, которые управляют экраном.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67601)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-is-the-difference-between-unit-instrumented-and-ui-tests/)
 
 ### 2. Что такое тестовые дублёры (dummy, stub, fake, mock, spy) и когда fake лучше mock?
 
 Тестовый дублёр подменяет реальную зависимость в тесте; виды различаются объёмом поведения и тем, проверяет ли тест вызовы. Для своих зависимостей с состоянием лучше fake; mock нужен, только чтобы проверить, что вызов произошёл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67617)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-are-test-doubles-dummy-stub-fake-mock-spy/)
 
 ### 3. Как правильно построить JUnit-тест: именование, Given/When/Then, проверки и `@Before` против `@BeforeClass`?
 
 Один тест проверяет одно поведение: подготовить входные данные, выполнить одно действие и проверить значения, чтобы ошибка показывала ожидаемое и фактическое. Общая подготовка размещается в `@Before`, который выполняется перед каждым тестом; `@BeforeClass` выполняется один раз на класс и должен быть статическим.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67603)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/how-do-you-structure-a-good-junit-test/)
 
 ### 4. Что такое TDD и какие правила тестирования вы бы ввели в Android-команде?
 
 TDD (разработка через тестирование) работает как цикл: написать падающий тест, написать минимум кода, чтобы он прошёл, затем отрефакторить под защитой теста (red, green, refactor). Главная польза проявляется в дизайне: код, написанный от теста, получается с внедряемыми зависимостями и маленькими модулями.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67618)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-is-tdd-and-what-testing-rules-would-you-set-for-an-android-team/)
 
 ### 5. Почему JVM unit-тест падает с `Method ... in android.util.Log not mocked`, и как это исправить?
 
@@ -38,7 +38,7 @@ TDD (разработка через тестирование) работает 
 
 Используйте `RecyclerViewActions` из `espresso-contrib`: `actionOnItemAtPosition<VH>(3, click())` или `actionOnItem<VH>(hasDescendant(withText("Order 42")), click())`. Обычный `onView(withText(...))` не находит строки за пределами экрана, потому что `RecyclerView` создаёт view только для видимых.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67620)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/how-do-you-click-an-item-in-a-recyclerview-with-espresso-including-one-that/)
 
 ### 7. Что такое UI Automator и когда его используют вместо Espresso?
 
@@ -50,13 +50,13 @@ UI Automator управляет всем устройством через сл�
 
 MockK создан для Kotlin: он из коробки мокает final-классы, `object` и функции-расширения, а `suspend`-функции стабит через `coEvery` и `coVerify`. `relaxed = true` заставляет каждый незастабленный вызов возвращать значение по умолчанию (`0`, `""`, пустой список, вложенный мок) вместо исключения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67604)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/mockito-vs-mockk-how-do-you-mock-final-classes-and-suspend-functions/)
 
 ### 9. Как протестировать ViewModel с корутинами: `runTest`, `Dispatchers.setMain` и `StandardTestDispatcher` против `UnconfinedTestDispatcher`?
 
 `StandardTestDispatcher` ставит корутины в очередь, пока тест не продвинет планировщик; `UnconfinedTestDispatcher` запускает их сразу на вызывающем потоке. `viewModelScope` работает на `Dispatchers.Main`, которого на JVM нет, поэтому тесты подменяют его через `Dispatchers.setMain(testDispatcher)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67606)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/how-do-you-unit-test-a-viewmodel-with-coroutines/)
 
 ### 10. Этот тест никогда не завершается и падает по таймауту. Почему, и как протестировать `StateFlow` правильно?
 
@@ -137,13 +137,13 @@ class CheckoutViewModel : ViewModel() {
 
 Robolectric выполняет настоящий код Android-фреймворка на JVM, заменяя нативные части и системные сервисы «тенями» (shadows), и тесты с `Context`, ресурсами или Activity работают в `src/test` за секунды. Это не эмулятор: он не доказывает отрисовку, поведение прошивок OEM и работу системных сервисов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67607)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-is-robolectric-and-what-can-it-not-prove-compared-with-an-instrumented/)
 
 ### 15. Чего Espresso ждёт автоматически и когда нужен `IdlingResource`?
 
 Перед каждым `perform` и `check` Espresso ждёт, пока опустеет очередь сообщений главного потока и все зарегистрированные `IdlingResource` станут idle. Работу на других потоках (OkHttp, `Dispatchers.IO`, свой executor) он не видит, поэтому нужен `IdlingResource` или фейк вместо этой работы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67609)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-does-espresso-wait-for-automatically/)
 
 ### 16. Этот Compose-тест падает с «could not find any node», хотя цена видна на экране. Почему и как исправить?
 
@@ -190,4 +190,4 @@ Screenshot-тест отрисовывает экран, попиксельно 
 
 Покрытие строк фиксирует, какие строки выполнились, а не какие поведения проверены, поэтому набор тестов без единой проверки может набрать 80%. Ставьте порог на покрытие строк, которые меняет PR, не давайте общему числу падать и доказывайте реальность проверок мутационным тестированием.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-testing/#q-67616)
+[Полный ответ →](https://irbisa.com/ru/topic/android-testing/what-does-code-coverage-actually-tell-you/)

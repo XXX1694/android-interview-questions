@@ -8,13 +8,13 @@ expect/actual, source set-ы, шаринг логики, ktor, SQLDelight, inter
 
 KMP компилирует один и тот же Kotlin-код под несколько таргетов (в JVM-байткод для Android и в нативный бинарник через LLVM для iOS), поэтому бизнес-логика пишется один раз, а UI на каждой платформе остаётся своим.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp/#q-4901)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp/what-is-kotlin-multiplatform-and-what-do-you-share-between-android-and-ios/)
 
 ### 2. Что такое объявления `expect` и `actual` в KMP и когда интерфейс оказывается лучшим выбором?
 
 `expect` объявляет API в `commonMain` без тела, а каждый платформенный source set даёт свою реализацию `actual`; если хотя бы у одного таргета её нет, сборка падает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp/#q-4902)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp/what-are-expect-and-actual-declarations-in-kmp/)
 
 ### 3. Как устроены source sets в KMP (`commonMain`, `iosMain`, `appleMain`) и как с ними связаны Gradle-таргеты?
 
@@ -50,7 +50,7 @@ actual fun deviceModel(): String = UIDevice.currentDevice.model
 
 Типичный стек включает Ktor Client с kotlinx.serialization, SQLDelight или Room для хранения, Koin для DI, плюс корутины и `kotlinx-datetime`; библиотеку можно использовать из `commonMain`, только если она публикует артефакты для всех ваших таргетов.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kmp/#q-4904)
+[Полный ответ →](https://irbisa.com/ru/topic/kmp/which-libraries-make-up-a-typical-kmp-shared-module/)
 
 ### 6. Как тестировать общий KMP-модуль и почему в `commonTest` нельзя использовать MockK?
 

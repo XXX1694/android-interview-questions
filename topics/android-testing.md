@@ -8,25 +8,25 @@ JUnit, MockK, Turbine, Robolectric, Espresso, Compose UI tests, Hilt rules, scre
 
 Unit tests in `src/test` run on your computer's JVM in milliseconds; instrumented tests in `src/androidTest` are built into a separate APK and run on a device or emulator, where the real framework exists. UI tests are usually instrumented tests that drive the screen.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67601)
+[Full answer →](https://irbisa.com/topic/android-testing/what-is-the-difference-between-unit-instrumented-and-ui-tests/)
 
 ### 2. What are test doubles (dummy, stub, fake, mock, spy), and when do you prefer a fake over a mock?
 
 A test double stands in for a real dependency in a test; the kinds differ in how much behaviour they have and whether the test checks how they were called. Prefer a fake for your own stateful collaborators; use a mock only to verify that a call happened.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67617)
+[Full answer →](https://irbisa.com/topic/android-testing/what-are-test-doubles-dummy-stub-fake-mock-spy/)
 
 ### 3. How do you structure a good JUnit test: naming, Given/When/Then, assertions, and `@Before` versus `@BeforeClass`?
 
 One behaviour per test: arrange the input, perform one action, and assert on values so the failure message shows expected and actual. Shared setup goes in `@Before`, which runs before every test; `@BeforeClass` runs once per class and must be static.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67603)
+[Full answer →](https://irbisa.com/topic/android-testing/how-do-you-structure-a-good-junit-test/)
 
 ### 4. What is TDD, and what testing rules would you set for an Android team?
 
 TDD (test-driven development) is a loop: write a failing test, write the minimum code that makes it pass, then refactor with the test as a safety net (red, green, refactor). Its main payoff is design: code written test-first ends up with injected dependencies and small units.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67618)
+[Full answer →](https://irbisa.com/topic/android-testing/what-is-tdd-and-what-testing-rules-would-you-set-for-an-android-team/)
 
 ### 5. Why does a JVM unit test fail with `Method ... in android.util.Log not mocked`, and how do you fix it?
 
@@ -38,7 +38,7 @@ In `src/test` the `android.jar` contains only method signatures, and every body 
 
 Use `RecyclerViewActions` from `espresso-contrib`: `actionOnItemAtPosition<VH>(3, click())` or `actionOnItem<VH>(hasDescendant(withText("Order 42")), click())`. A plain `onView(withText(...))` fails for off-screen rows, because a `RecyclerView` only creates views for the visible ones.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67620)
+[Full answer →](https://irbisa.com/topic/android-testing/how-do-you-click-an-item-in-a-recyclerview-with-espresso-including-one-that/)
 
 ### 7. What is UI Automator, and when do you use it instead of Espresso?
 
@@ -50,13 +50,13 @@ UI Automator drives the whole device through the accessibility layer, so it can 
 
 MockK is built for Kotlin: it mocks final classes, `object`s and extension functions out of the box and stubs `suspend` functions with `coEvery` and `coVerify`. `relaxed = true` makes every unstubbed call return a default (`0`, `""`, an empty list, a nested mock) instead of throwing.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67604)
+[Full answer →](https://irbisa.com/topic/android-testing/mockito-vs-mockk-how-do-you-mock-final-classes-and-suspend-functions/)
 
 ### 9. How do you unit-test a ViewModel with coroutines: `runTest`, `Dispatchers.setMain`, and `StandardTestDispatcher` versus `UnconfinedTestDispatcher`?
 
 `StandardTestDispatcher` queues coroutines until the test advances the scheduler; `UnconfinedTestDispatcher` starts them eagerly on the calling thread. `viewModelScope` runs on `Dispatchers.Main`, which does not exist on the JVM, so tests replace it with `Dispatchers.setMain(testDispatcher)`.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67606)
+[Full answer →](https://irbisa.com/topic/android-testing/how-do-you-unit-test-a-viewmodel-with-coroutines/)
 
 ### 10. This test never finishes and fails on a timeout. Why, and how would you test the `StateFlow` instead?
 
@@ -137,13 +137,13 @@ Build each piece yourself: `SavedStateHandle(mapOf(...))` is a public constructo
 
 Robolectric runs the real Android framework code on the JVM and replaces native and system-service parts with "shadows", so tests that need a `Context`, resources or an Activity run in `src/test` in seconds. It is not an emulator: it does not prove rendering, OEM behaviour or real system services.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67607)
+[Full answer →](https://irbisa.com/topic/android-testing/what-is-robolectric-and-what-can-it-not-prove-compared-with-an-instrumented/)
 
 ### 15. What does Espresso wait for automatically, and when do you need an `IdlingResource`?
 
 Before every `perform` and `check`, Espresso waits until the main thread's message queue is idle and all registered `IdlingResource`s are idle. Work on other threads (OkHttp, `Dispatchers.IO`, your own executor) is invisible to it, so register an `IdlingResource` or replace that work with a fake.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67609)
+[Full answer →](https://irbisa.com/topic/android-testing/what-does-espresso-wait-for-automatically/)
 
 ### 16. This Compose test fails with "could not find any node" although the price is visible on screen. Why, and how do you fix it?
 
@@ -190,4 +190,4 @@ Most flakiness comes from four sources: timing (animations, sleeps, unsynchronis
 
 Line coverage records which lines ran, not which behaviours were checked, so a suite that asserts nothing can reach 80%. Gate on coverage of the lines a change touches, keep the overall number from falling, and use mutation testing to prove the assertions are real.
 
-[Full answer →](https://irbisa.com/topic/android-testing/#q-67616)
+[Full answer →](https://irbisa.com/topic/android-testing/what-does-code-coverage-actually-tell-you/)

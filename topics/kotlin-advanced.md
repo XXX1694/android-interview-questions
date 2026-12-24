@@ -8,13 +8,13 @@ Generics, inline/reified, delegates, DSL builders, type aliases. Middle · 23 qu
 
 A `typealias` is just a second name for an existing type: the compiler substitutes the real type everywhere, so nothing new appears in the bytecode and `UserId` stays fully interchangeable with `Long`.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-3905)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-is-a-typealias-what-does-it-compile-to/)
 
 ### 2. How does variance work in Kotlin generics (`out`, `in`, star projection), and how does it map to Java's PECS?
 
 Generic types are invariant by default; `out T` makes a type covariant because it only produces `T`, and `in T` makes it contravariant because it only consumes `T`. This is Kotlin's version of Java's Producer-Extends, Consumer-Super.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-3901)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/how-does-variance-work-in-kotlin-generics-out-in-star-projection/)
 
 ### 3. Why does one `Loading` object fit every `UiState<T>` in this code, and what breaks if you remove `out`?
 
@@ -55,7 +55,7 @@ On the JVM generic arguments are erased: at runtime the object only knows it is 
 
 An `inline` function's body and its lambda arguments are copied into each call site, so no `Function` object is allocated and no extra call happens; `noinline` keeps one lambda as a real object, and `crossinline` forbids a non-local `return` from a lambda run in another context.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-3902)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-does-inline-do-in-kotlin-what-are-noinline-and-crossinline-for/)
 
 ### 6. This `inline` helper does not compile: what is the compiler protecting you from, and what are the two ways to fix it?
 
@@ -79,19 +79,19 @@ The lambda is inlined into `save()`, where a bare `return` means "return from `s
 
 `reified` makes a type parameter available at runtime: because the inline body is copied into each call site, the compiler substitutes the concrete type there, so `T::class`, `is T` and `as T` work.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63915)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-is-reified-why-does-it-only-work-with-inline-functions/)
 
 ### 8. How do property delegates work, and when would you use `lazy`, `observable`, `vetoable`, `notNull` or `by map`?
 
 `val x by d` hands the property's getter and setter to the object `d`: the compiler stores `d` in a hidden field and turns every read into `d.getValue(this, ::x)` and every write into `d.setValue(this, ::x, value)`.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-3903)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/how-do-property-delegates-work/)
 
 ### 9. Is `by lazy` thread-safe, and what do the `LazyThreadSafetyMode` options change?
 
 Yes by default: `lazy { }` uses `SYNCHRONIZED`, so the initializer runs exactly once even if several threads read the property at the same moment; the other two modes trade that guarantee for less locking.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63916)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/is-by-lazy-thread-safe/)
 
 ### 10. Find the bug: `add()` puts the item in the cart, but the screen never re-renders; only `clear()` updates it.
 
@@ -120,25 +120,25 @@ class CartStore(private val onChange: (List<String>) -> Unit) {
 
 `@JvmInline value class UserId(val raw: Long)` is a distinct type at compile time, but at runtime the compiler uses the underlying `Long` directly wherever it can, so you get type safety without an object per value.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-3906)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-is-a-value-class-in-kotlin-and-in-which-cases-does-it-still-allocate/)
 
 ### 12. What do `@JvmStatic`, `@JvmOverloads`, `@JvmField` and `@JvmName` do for Java callers of your Kotlin code?
 
 They change the JVM shape of a Kotlin declaration so Java can call it naturally: a real static method, the overloads that default arguments imply, a plain field, or a different JVM name.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63901)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-do-jvmstatic-jvmoverloads-jvmfield-and-jvmname-do-for-java-callers-of-your/)
 
 ### 13. A property declared as non-null `String` held null at runtime and crashed: how did the null get past the compiler?
 
 Kotlin's null safety covers only code the Kotlin compiler checked; nulls slip in through Java platform types, reflection-based deserialization, `!!` and `lateinit`, unchecked generics and initialization order.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63905)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/a-property-declared-as-non-null-string-held-null-at-runtime-and-crashed/)
 
 ### 14. How do annotations and code generation work in Kotlin: what does retention control, and why move from kapt to KSP?
 
 An annotation is metadata on a declaration; its retention decides where it survives (source only, the class file, or runtime reflection), and annotation processors read it at compile time to generate code, which is how Room, Hilt and Moshi codegen work.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63918)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/how-do-annotations-and-code-generation-work-in-kotlin/)
 
 ### 15. Why does the compiler demand `@OptIn(...)` before some API calls, and how do you declare an opt-in marker of your own?
 
@@ -205,10 +205,10 @@ The standard library function declares a contract (a promise to the compiler abo
 
 A context parameter is a dependency a function declares but nobody passes explicitly: the compiler fills it from a matching context already in scope, so ambient things like a logger or a transaction stop being threaded through every signature.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63902)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-are-context-parameters-in-kotlin/)
 
 ### 23. What changed with the K2 compiler and Kotlin 2.x, and what does it mean for an Android project?
 
 Kotlin 2.0 made K2, a rewritten compiler frontend, the default: faster analysis and smarter smart casts with almost no source changes, and the 2.x releases since then use it to ship new language features on a regular cadence.
 
-[Full answer →](https://irbisa.com/topic/kotlin-advanced/#q-63919)
+[Full answer →](https://irbisa.com/topic/kotlin-advanced/what-changed-with-the-k2-compiler-and-kotlin-2-x/)

@@ -20,13 +20,13 @@ DRY требует, чтобы у каждого знания было одно 
 
 Observer позволяет объекту (субъекту) оповещать любое число зависимых об изменениях, не зная, кто они. На Android им служат каждый листенер и колбэк, `LiveData` и `Flow`, где сбор (`collect`) означает подписку, а отмена корутины означает отписку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75603)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/what-is-the-observer-pattern/)
 
 ### 4. Что такое паттерн Strategy, и как его записать на Kotlin?
 
 Strategy прячет каждый вариант алгоритма за одним интерфейсом, чтобы вызывающий код выбирал или подменял его во время работы, а не ветвился. В Kotlin стратегия без состояния с одним методом часто оказывается просто функциональным типом, а `Comparator` и `TimeInterpolator` вы и так передаёте как стратегии.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75604)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/what-is-the-strategy-pattern/)
 
 ### 5. Что выведет этот код, и какой принцип SOLID нарушает `Square`?
 
@@ -58,7 +58,7 @@ fun main() { resize(Rectangle()); resize(Square()) }
 
 Ни один клиент не должен зависеть от методов, которыми не пользуется: толстый интерфейс разбивают на маленькие ролевые, и один класс по-прежнему может реализовать их все. Методы по умолчанию избавляют от пустых переопределений лишь реализующих; вызывающие всё так же зависят от всего интерфейса.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75606)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/how-does-interface-segregation-apply-to-android-listeners-and-repositories/)
 
 ### 7. Нужен ли каждому классу интерфейс? Когда оправдан интерфейс с единственной реализацией?
 
@@ -70,13 +70,13 @@ fun main() { resize(Rectangle()); resize(Square()) }
 
 Фабричная функция прячет за именем то, как строится один объект; Factory Method позволяет подклассу решить, что создавать, переопределив метод, который вызывает фреймворк; Abstract Factory представляет собой один объект, создающий целое семейство связанных объектов, которые должны подходить друг к другу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75608)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/what-is-the-difference-between-a-factory-function-factory-method-and-abstract/)
 
 ### 9. Именованные аргументы и значения по умолчанию заменяют в Kotlin большинство Builder'ов. Когда Builder всё ещё уместен, и почему он остался в OkHttp и Retrofit?
 
 Builder по-прежнему окупается, когда объект настраивают по шагам в разных местах, когда `build()` должен проверить опции вместе, когда из готового объекта выводят варианты и когда API библиотеки должен оставаться бинарно совместимым; OkHttp и Retrofit попадают во все четыре случая.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75609)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/named-and-default-arguments-replace-most-builders-in-kotlin/)
 
 ### 10. Найдите баг: запросы картинок к стороннему CDN уносят access token пользователя.
 
@@ -101,7 +101,7 @@ val cdnClient = base.build()
 
 По намерению: Adapter меняет интерфейс, чтобы несовместимый код подошёл друг к другу, Decorator сохраняет интерфейс и добавляет поведение, Proxy сохраняет интерфейс и управляет доступом к настоящему объекту, а Facade ставит один более простой интерфейс перед целой подсистемой.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75611)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/adapter-decorator-proxy-and-facade-all-wrap-another-object/)
 
 ### 12. Что такое Flyweight и Object Pool, и зачем существуют `Drawable.mutate()` и `Message.obtain()`?
 
@@ -137,7 +137,7 @@ Command превращает запрос в объект, который мож
 
 Интерфейс, методы которого реализует каждый тип, открыт для новых типов и закрыт для новых операций; sealed-иерархия с `when` устроена наоборот: новая операция становится просто новой функцией, а новый подтип ломает каждый `when` на этапе компиляции. Выбирайте по тому, какая ось меняется чаще.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/#q-75617)
+[Полный ответ →](https://irbisa.com/ru/topic/android-design-patterns/open-closed-in-kotlin-when-is-a-sealed-hierarchy-with-when-a-better-design-than/)
 
 ### 18. Каждый экран приложения наследует `BaseActivity` глубиной в пять уровней. Что идёт не так, и как перевести это на композицию?
 

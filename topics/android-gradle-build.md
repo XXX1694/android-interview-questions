@@ -8,19 +8,19 @@ Gradle KTS, version catalogs, convention plugins, KSP, build variants, configura
 
 `settings.gradle.kts` declares which modules exist and where plugins and libraries are downloaded from, each module's `build.gradle.kts` configures that module, and the Gradle wrapper pins one Gradle version for every machine.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68217)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/which-gradle-files-make-up-an-android-project/)
 
 ### 2. What is Android Lint, and how do you make it fail the build instead of producing a report nobody reads?
 
 Android Lint is the static analyzer built into AGP: it checks code, resources and the manifest for real bugs, such as calling an API above `minSdk`, a missing permission or an unused resource. It becomes a quality gate when CI runs it and errors fail the build.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68218)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-is-android-lint/)
 
 ### 3. What is multidex, why did it exist, and do you still need it?
 
 One `classes.dex` file can reference at most 65,536 methods, so larger apps are split into `classes2.dex`, `classes3.dex` and so on. With `minSdk` 21 or higher, ART loads all of them natively, so multidex now works without any setup.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68219)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-is-multidex-why-did-it-exist/)
 
 ### 4. What does `./gradlew hello` print for this build script, and what does `./gradlew help` print?
 
@@ -48,7 +48,7 @@ println("5: end of script")
 
 They decide which classpaths a dependency lands on. `implementation` is visible only to this module's code, `api` is also on every consumer's compile classpath, `compileOnly` exists only while compiling, and `runtimeOnly` only in the packaged app.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68202)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-is-the-difference-between-implementation-api-compileonly-and-runtimeonly/)
 
 ### 6. What is a version catalog, and why do you still need a BOM next to it?
 
@@ -60,7 +60,7 @@ A version catalog (`gradle/libs.versions.toml`) is one shared list of libraries,
 
 Build types describe how the app is built (debuggable, signed, minified), product flavors describe which app is built (free or paid, staging or prod), and a variant is one combination. Staging gets its own `applicationIdSuffix`, a `buildConfigField` for the URL and a `src/staging/res` overlay.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68205)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-is-the-difference-between-build-types-and-product-flavors/)
 
 ### 8. How many build variants does this configuration produce, and which source sets does `freePlayDebug` compile?
 
@@ -89,13 +89,13 @@ Twelve: 2 tiers × 2 stores × 3 build types, each with its own set of tasks. `f
 
 Sources compile to `.class` files, D8 (or R8 when `isMinifyEnabled = true`) turns them into `classes.dex`, AAPT2 compiles the resources and the merged manifest, and the result is zipped, aligned and signed.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68220)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-happens-between-gradlew-assemblerelease-and-a-signed-apk/)
 
 ### 10. What is the difference between kapt and KSP, and what do you gain by migrating?
 
 kapt runs Java annotation processors by first generating Java stubs for every Kotlin file and compiling them with javac; KSP is a Kotlin API that reads the compiler's symbols directly. Skipping the stubs makes annotation processing up to about twice as fast.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68206)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/what-is-the-difference-between-kapt-and-ksp/)
 
 ### 11. How does Gradle resolve dependency version conflicts, and how do you track down a "Duplicate class" error?
 
@@ -144,7 +144,7 @@ The configuration cache stores the finished task graph and skips the whole confi
 
 Measure before changing anything: a build scan or Android Studio's Build Analyzer on a realistic incremental build shows whether time goes to configuration, to a few slow tasks, or to a long chain of modules waiting on each other. Each has a different fix.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68210)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/a-gradle-build-is-slow/)
 
 ### 17. When does splitting a module into `:api` and `:impl` speed up the build, and when is it just ceremony?
 
@@ -168,4 +168,4 @@ Beyond applying `maven-publish`: publish an explicit variant so consumers get th
 
 The arrow is reversed: the dynamic feature depends on `:app`, not the other way round, so the base cannot import any feature class. It installs the module through `SplitInstallManager` and then opens the screen by class name or an intent.
 
-[Full answer →](https://irbisa.com/topic/android-gradle-build/#q-68215)
+[Full answer →](https://irbisa.com/topic/android-gradle-build/how-does-a-dynamic-feature-module-change-the-dependency-graph/)

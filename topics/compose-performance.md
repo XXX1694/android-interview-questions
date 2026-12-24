@@ -8,13 +8,13 @@ Stability, skipping, deferred reads, phases, Lazy keys, Modifier.Node, compiler 
 
 Keep composition cheap and rare: give lazy lists a `key` and a `contentType`, cache expensive work with `remember`, read fast-changing state as late and as low in the tree as possible, and judge the result only on a release build.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67917)
+[Full answer →](https://irbisa.com/topic/compose-performance/before-you-open-a-profiler-what-do-you-do-by-default-to-keep-a-compose-screen/)
 
 ### 2. Why does a Compose list stutter in a debug build and scroll smoothly in release, and what build do you profile instead?
 
 A debug build runs the Compose runtime without R8 and with most ART optimizations switched off, so it can be several times slower than what users get; jank measured there may not exist in release at all.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67918)
+[Full answer →](https://irbisa.com/topic/compose-performance/why-does-a-compose-list-stutter-in-a-debug-build-and-scroll-smoothly-in-release/)
 
 ### 3. What is wrong with this composable, and why does the screen keep the CPU busy while nothing on it changes?
 
@@ -79,31 +79,31 @@ fun ContactList(contacts: List<Contact>, query: String) {
 
 `key` controls identity; `contentType` controls reuse. Without it every row is a candidate for every recycled slot, so a slot that held a text row gets handed to a photo row and the runtime throws the whole subtree away instead of updating it.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67906)
+[Full answer →](https://irbisa.com/topic/compose-performance/what-do-key-and-contenttype-each-control-in-a-lazycolumn/)
 
 ### 7. The Layout Inspector shows 300 recompositions on a header whose content never changes. How do you read that number and trace it back to a state read?
 
 A recomposition count is how many times that restart scope actually re-ran, and 300 on a static header means something invalidated it 300 times; the Skips column beside it tells you whether the runtime managed to bail out or not.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67908)
+[Full answer →](https://irbisa.com/topic/compose-performance/the-layout-inspector-shows-300-recompositions-on-a-header-whose-content-never/)
 
 ### 8. Your feed screen recomposes far more than it should. How do you get the Compose compiler itself to tell you which parameter is to blame?
 
 Switch on the compiler's reports and metrics in the `composeCompiler` block, build the variant you ship, and read `<module>-composables.txt`, which prints every composable with a `restartable`/`skippable` header and each parameter marked `stable` or `unstable`.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67907)
+[Full answer →](https://irbisa.com/topic/compose-performance/your-feed-screen-recomposes-far-more-than-it-should/)
 
 ### 9. What makes a type stable in Compose, and what do `@Stable` and `@Immutable` actually promise?
 
 A type is stable when Compose can trust `equals` to say whether it changed and any change to a public property is reported through snapshot state; `@Immutable` promises nothing ever changes, `@Stable` promises changes go through snapshot state.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67902)
+[Full answer →](https://irbisa.com/topic/compose-performance/what-makes-a-type-stable-in-compose/)
 
 ### 10. Strong skipping has been the default since the Compose compiler shipped with Kotlin 2.0.20. What did it change, and what does it still not fix?
 
 Strong skipping makes every restartable composable skippable by comparing unstable parameters with instance identity instead of refusing to skip at all, and it memoizes lambdas for you.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67903)
+[Full answer →](https://irbisa.com/topic/compose-performance/strong-skipping-has-been-the-default-since-the-compose-compiler-shipped/)
 
 ### 11. `progress` changes every frame. Why does `Controls` recompose every frame too, and how do you fix it without the callback going stale?
 
@@ -123,7 +123,7 @@ Strong skipping memoizes the lambda, but keyed on what it captures: `progress` i
 
 It rewrites every composable into ordinary code that takes a hidden `$composer` and a `$changed` bitmask, wraps the body in groups recorded in the slot table, and adds the skip and restart logic; that is what lets Compose remember values by position and re-run only part of the tree.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67921)
+[Full answer →](https://irbisa.com/topic/compose-performance/what-does-the-compose-compiler-plugin-do-to-a-composable-function/)
 
 ### 13. When `wide` flips (a foldable unfolds, the window resizes) a `Column` becomes a `Row` and the player restarts. How do you move a subtree to a new parent, keeping state?
 
@@ -153,7 +153,7 @@ Three real options: declare the class stable in a stability configuration file, 
 
 The first pass is cold: ART interprets code that was never compiled, classes load on the frame thread, and the slot table, layout nodes and caches are built from scratch. A Baseline Profile fixes the code part; the rest needs fewer distinct item layouts.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67914)
+[Full answer →](https://irbisa.com/topic/compose-performance/a-freshly-installed-build-janks-through-the-first-scroll-of-a-compose-list/)
 
 ### 18. Recomposition counts look clean but frames are still late and the time is sitting on RenderThread. Where does a Compose UI usually burn GPU time?
 
@@ -165,4 +165,4 @@ Look for offscreen buffers and fill rate: an alpha or a blur that forces the ren
 
 Use two gates with different characters: a compiler-metrics diff that is fully deterministic and runs in seconds on every PR, and a Macrobenchmark scroll on one fixed device that only means anything once you control the noise.
 
-[Full answer →](https://irbisa.com/topic/compose-performance/#q-67915)
+[Full answer →](https://irbisa.com/topic/compose-performance/how-do-you-stop-a-compose-performance-regression-from-merging/)

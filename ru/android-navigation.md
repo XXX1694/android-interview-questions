@@ -8,7 +8,7 @@ Navigation Component, Safe Args, типизированные маршруты, 
 
 `NavHost` регистрирует `OnBackPressedCallback`, который включён, пока в его стеке больше одной записи, поэтому «Назад» сначала снимает верхний экран со стека NavController; только на стартовом destination нажатие проходит дальше и завершает Activity.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68001)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/in-a-single-activity-app-with-a-navhost-what-happens-when-the-user-presses-back/)
 
 ### 2. Чем Up отличается от Back?
 
@@ -20,7 +20,7 @@ Back хронологический: он отменяет последний ш
 
 Аргумент хранится как копия, замороженная в `Bundle` в момент перехода, поэтому целый объект устаревает, съедает лимит сохранённого состояния и не может прийти из deep link. Передавайте id, а актуальные данные экран пусть загружает из репозитория.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68003)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/why-should-you-pass-an-id-rather-than-the-whole-object-as-a-navigation-argument/)
 
 ### 4. Зачем оборачивать `AlertDialog` в `DialogFragment` и что происходит с обычным диалогом при повороте экрана?
 
@@ -32,7 +32,7 @@ Back хронологический: он отменяет последний ш
 
 Для XML-графов Gradle-плагин Safe Args генерирует классы `Directions` и `Args` из тегов `<argument>`; начиная с Navigation 2.8 можно вместо этого объявить `@Serializable`-класс маршрута, переходить с его экземпляром и читать обратно через `toRoute()`. В обоих случаях всё оказывается в `Bundle`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68002)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/how-do-you-pass-arguments-between-destinations/)
 
 ### 6. Что делают `popUpTo`, `inclusive` и `launchSingleTop`, и как убрать экраны логина из стека после входа?
 
@@ -44,7 +44,7 @@ Back хронологический: он отменяет последний ш
 
 Вложенный граф объединяет destination в один флоу со своим стартовым экраном и сам лежит в стеке отдельной записью. Если взять эту запись как `ViewModelStoreOwner`, все экраны флоу получат одну общую ViewModel, которая очищается, когда флоу снимают со стека.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68005)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/what-is-a-nested-navigation-graph/)
 
 ### 8. Как вернуть результат с экрана на предыдущий?
 
@@ -139,13 +139,13 @@ composable<Orders> {
 
 Когда deep link запускает новую задачу, Navigation строит стек по иерархии графа: из стартовых destination родительских графов. Положите `OrderDetail` во вложенный граф со стартовым destination `OrderList`, и «Назад» приведёт к списку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68009)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/a-notification-deep-link-opens-order-detail-and-back-goes-to-home-or-leaves/)
 
 ### 14. Чем deep link отличается от Android App Link и как App Link проходит верификацию?
 
 Deep link означает любой URI, который совпал с вашим intent-filter, поэтому пользователь может увидеть выбор приложения. App Link представляет собой `https`-ссылку с `android:autoVerify="true"`, которую система проверяет по `assetlinks.json` вашего домена и затем сразу открывает в приложении.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68018)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/what-is-the-difference-between-a-deep-link-and-an-android-app-link/)
 
 ### 15. `NavBackStackEntry` одновременно реализует `LifecycleOwner`, `ViewModelStoreOwner` и `SavedStateRegistryOwner`. Что это значит для состояния экрана?
 
@@ -157,7 +157,7 @@ Deep link означает любой URI, который совпал с ваш
 
 По умолчанию берите одну Activity: один `NavHost` владеет всем стеком, поэтому переходы, общие ViewModel и deep links живут в одном месте. Вторая Activity нужна только там, где сама граница задачи или окна и есть смысл.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/#q-68012)
+[Полный ответ →](https://irbisa.com/ru/topic/android-navigation/single-activity-or-multiple-activities/)
 
 ### 17. Что такое predictive back и что нужно поменять в существующем приложении для его поддержки?
 

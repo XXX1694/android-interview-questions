@@ -8,7 +8,7 @@ NotificationCompat, каналы, POST_NOTIFICATIONS, FCM, data- и notification
 
 Канал задаёт категорию, к которой на Android 8+ обязано относиться каждое уведомление; уведомление в несозданный канал молча отбрасывается, а важность, звук и вибрация канала фиксируются при создании, потому что дальше ими управляет пользователь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/#q-68101)
+[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/what-is-a-notification-channel/)
 
 ### 2. Что минимально нужно `NotificationCompat.Builder`, чтобы показать рабочее уведомление?
 
@@ -20,7 +20,7 @@ Id канала и маленькая иконка составляют жёст
 
 `BigTextStyle`, `BigPictureStyle` и `InboxStyle` меняют только развёрнутый вид, а свёрнутая строка по-прежнему берётся из `setContentTitle` и `setContentText`; `MessagingStyle` и `CallStyle` заменяют ещё и свёрнутый вид.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/#q-68117)
+[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/which-notification-styles-does-notificationcompat-offer/)
 
 ### 4. Как обновить или убрать уже показанное уведомление?
 
@@ -90,7 +90,7 @@ fun showChatNotification(ctx: Context, chat: Chat, text: String) {
 
 Дайте всем уведомлениям одинаковый ключ `setGroup`, покажите одну дополнительную сводку с `setGroupSummary(true)` и поставьте всем `setGroupAlertBehavior(GROUP_ALERT_SUMMARY)`, чтобы оповещала только сводка.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/#q-68108)
+[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/how-do-you-group-notifications-under-a-summary-so-that-ten-results-produce-one/)
 
 ### 10. Эта загрузка обновляет уведомление с прогрессом на каждом чанке. Что услышит пользователь и почему полоса остаётся полной, а текст «Готово» так и не появляется?
 
@@ -148,13 +148,13 @@ class ReplyReceiver : BroadcastReceiver() {
 
 Сообщение с блоком `notification` рисует сам FCM SDK, пока приложение в фоне, и `onMessageReceived` пропускается; data-only сообщение всегда приходит в `onMessageReceived`, а уведомление вы собираете сами.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/#q-68110)
+[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/what-is-the-difference-between-fcm-notification-messages-and-data-messages/)
 
 ### 14. Как управлять жизненным циклом регистрационных токенов FCM на клиенте и на сервере?
 
 Токен обозначает одну установку приложения, а не пользователя и не устройство, и может смениться в любой момент, поэтому клиент перезаливает его, как только он отличается от последнего отправленного, а сервер удаляет токены, о которых FCM сообщает `UNREGISTERED`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/#q-68111)
+[Полный ответ →](https://irbisa.com/ru/topic/android-notifications/how-do-you-manage-fcm-registration-tokens-over-their-lifetime-on-the-client/)
 
 ### 15. Как убрать одноразовый код с экрана блокировки и что вместо вас решают пользователь и администратор?
 

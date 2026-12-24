@@ -8,25 +8,25 @@ Room, DataStore, SharedPreferences, EncryptedSharedPreferences, file storage. Mi
 
 Pick by the shape of the data: DataStore for small settings, Room for structured data you query, app-private files for blobs and documents, MediaStore or the system picker for files the user should see, and the Keystore for the keys that encrypt the rest.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4601)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-ways-are-there-to-store-data-on-android/)
 
 ### 2. What is the difference between `filesDir`, `cacheDir`, `noBackupFilesDir` and `getExternalFilesDir()`?
 
 `filesDir`, `cacheDir` and `noBackupFilesDir` are private internal storage; `getExternalFilesDir()` is app-specific but on the shared volume. They differ in whether the system may delete them and whether Auto Backup copies them.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64615)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-is-the-difference-between-filesdir-cachedir-nobackupfilesdir/)
 
 ### 3. SharedPreferences: what is the difference between `commit()` and `apply()`, and is it thread-safe?
 
 `commit()` writes to disk synchronously on the calling thread and returns `true` or `false`; `apply()` updates the in-memory map at once, writes to disk in the background and reports nothing. Both are thread-safe inside one process.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64607)
+[Full answer →](https://irbisa.com/topic/android-persistence/sharedpreferences-what-is-the-difference-between-commit-and-apply/)
 
 ### 4. What is Room, what are its main parts, and why use it instead of raw SQLite?
 
 Room is the Jetpack layer over SQLite: you describe tables with `@Entity`, queries with `@Dao` and the database with `@Database`, and Room generates the code and checks your SQL at compile time.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4602)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-is-room-what-are-its-main-parts/)
 
 ### 5. After `add()` the new task appears only when the user leaves the screen and comes back. What is wrong with this code?
 
@@ -57,7 +57,7 @@ class TaskViewModel(private val dao: TaskDao) : ViewModel() {
 
 DataStore fixes what SharedPreferences gets wrong: reads are a `Flow`, writes are suspending atomic transactions, and failures arrive as exceptions instead of being dropped. Preferences DataStore is schemaless key-value; Proto DataStore stores one typed object.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4604)
+[Full answer →](https://irbisa.com/topic/android-persistence/why-replace-sharedpreferences-with-datastore/)
 
 ### 7. This code reads the theme from DataStore before showing the UI. What is wrong with it, and how should it be done?
 
@@ -105,13 +105,13 @@ Every `SettingsRepository` builds its own DataStore over `settings.preferences_p
 
 A query is disk I/O that can take tens of milliseconds, so Room throws `IllegalStateException: Cannot access database on the main thread` for blocking DAO calls. `suspend` and `Flow` DAO methods are safe to call from the main thread because Room moves the work to its own executors.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64613)
+[Full answer →](https://irbisa.com/topic/android-persistence/why-does-room-refuse-queries-on-the-main-thread-and-on-which-threads-do-suspend/)
 
 ### 10. What are Room `TypeConverter`s, and what are their limitations?
 
 SQLite stores only integers, reals, text and blobs, so for other types such as `Instant` or a list you write a `@TypeConverter` pair that maps the value to a supported type and back, and register it with `@TypeConverters`.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4603)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-are-room-typeconverters/)
 
 ### 11. How do you model one-to-many and many-to-many relations in Room, and why does such a query need `@Transaction`?
 
@@ -129,13 +129,13 @@ You declare the shape with `@Embedded` for the parent and `@Relation` for the ch
 
 Room stores the schema `version` and a schema hash in the database file. On open it runs migrations up to the current version, then compares the hash with the compiled schema; this crash means they differ: the schema changed without a version bump, or a migration built a slightly different table.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64611)
+[Full answer →](https://irbisa.com/topic/android-persistence/how-do-room-migrations-work/)
 
 ### 14. How do you test a Room DAO, and how do you test a migration?
 
 Test a DAO against a real in-memory database rather than a mock, because the value of Room is the SQL it generates. Test a migration with `MigrationTestHelper`, which builds the old schema from the exported JSON, runs your migration and validates the result.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64602)
+[Full answer →](https://irbisa.com/topic/android-persistence/how-do-you-test-a-room-dao/)
 
 ### 15. During a sync the list `Flow` keeps re-emitting and the screen flickers, though only a few rows changed. Why, and how do you fix it?
 
@@ -186,13 +186,13 @@ class CartRepository(private val dao: CartDao) {
 
 Generate an AES key in the Android Keystore, encrypt the token with it and store only the ciphertext in DataStore, a file or Room. `EncryptedSharedPreferences` did this wrapping for you, but `androidx.security:security-crypto` is deprecated.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4606)
+[Full answer →](https://irbisa.com/topic/android-persistence/how-do-you-store-an-auth-token-securely-on-android/)
 
 ### 18. What is scoped storage, and how do you save an exported PDF where the user can find it without `WRITE_EXTERNAL_STORAGE`?
 
 Since Android 10 and 11, apps cannot write arbitrary paths on shared storage; they get private directories, the MediaStore collections and the system file picker. Creating a file through MediaStore or the picker needs no storage permission.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64605)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-is-scoped-storage/)
 
 ### 19. A JSON file the app writes sometimes comes back truncated after a crash. Why, and how do you write files safely?
 
@@ -204,7 +204,7 @@ Since Android 10 and 11, apps cannot write arbitrary paths on shared storage; th
 
 The UI observes only Room: the network writes responses into Room and the Room `Flow` delivers them, so the screen shows cached data instantly, works offline and has a single update path.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-4605)
+[Full answer →](https://irbisa.com/topic/android-persistence/how-do-you-build-an-offline-cache-with-room-and-retrofit-where-the-database/)
 
 ### 21. The user logs out. What must you clear besides the token, and in what order?
 
@@ -216,13 +216,13 @@ Clearing the token only stops new requests being authorised; every local copy of
 
 In WAL mode SQLite appends committed changes to a separate `-wal` file instead of rewriting database pages in place, so readers keep reading the last committed state while a writer writes. Room enables it by default on most devices, so reads and writes on different threads do not block each other.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64616)
+[Full answer →](https://irbisa.com/topic/android-persistence/what-is-write-ahead-logging-wal-in-sqlite/)
 
 ### 23. How do indexes work in SQLite, and how would you fix a Room query that slowed down as the table grew?
 
 An index is a separate B-tree sorted by the indexed columns, so SQLite can find matching rows in logarithmic time instead of reading the whole table. A query that got slow as data grew is nearly always a full table scan, and `EXPLAIN QUERY PLAN` shows it.
 
-[Full answer →](https://irbisa.com/topic/android-persistence/#q-64603)
+[Full answer →](https://irbisa.com/topic/android-persistence/how-do-indexes-work-in-sqlite/)
 
 ### 24. Why does app data come back after a reinstall, and why can a restored app crash while decrypting its own data?
 

@@ -8,7 +8,7 @@ Cold and hot streams, operators, StateFlow and SharedFlow, Channels, flowOn, bac
 
 `Flow` is an asynchronous stream of values built on suspend functions. A cold flow does nothing until `collect` is called and runs its producer again for every collector; a hot stream (`StateFlow`, `SharedFlow`, `Channel`) emits whether or not anyone is listening.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-4004)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/what-is-flow-and-what-is-the-difference-between-a-cold-and-a-hot-stream/)
 
 ### 2. What is the difference between `Flow` and `Sequence`, and why can't you call `delay` inside a `sequence { }` builder?
 
@@ -26,7 +26,7 @@ Terminal operators start the collection: `collect`, `first`, `toList`, `fold` an
 
 Use `StateFlow` for screen state: it always holds one current value, needs an initial value and skips equal values. Use `SharedFlow`, a configurable broadcast with no current value, for events every subscriber should see.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-4005)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/what-is-the-difference-between-stateflow-and-sharedflow/)
 
 ### 5. Find the bug: tapping "Add" puts the item into the cart, but the list on screen never updates.
 
@@ -73,7 +73,7 @@ class InboxFragment : Fragment(R.layout.fragment_inbox) {
 
 A `Channel` is a hot queue between coroutines: `send` puts an element in, `receive` takes it out, and each element reaches exactly one receiver. A `Flow` is a cold description that runs again for every collector; a channel exists on its own, even when nobody receives.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-74204)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/what-is-a-channel-how-does-it-differ-from-a-flow/)
 
 ### 8. On which thread does each numbered step of this flow run, and how does `flowOn` work?
 
@@ -127,7 +127,7 @@ fun main() = runBlocking {
 
 `flatMapLatest`: when a new query arrives it cancels the request for the old one, so stale results cannot overwrite fresh ones. Around it, `debounce` waits for a pause in typing and `distinctUntilChanged` drops a repeated query.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-64001)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/flatmapconcat-flatmapmerge-or-flatmaplatest/)
 
 ### 12. What is the difference between `debounce`, `sample` and throttle-first, and which one fits a search box, a sensor stream and a Pay button?
 
@@ -139,13 +139,13 @@ fun main() = runBlocking {
 
 By default nothing is lost: `emit` suspends until the collector finishes the previous value, so the producer slows down to the collector's pace. `buffer` lets the two run concurrently, `conflate` keeps only the newest value, and `collectLatest` cancels the slow handler when a new value arrives.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-64002)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/a-flow-emits-faster-than-the-collector-can-process/)
 
 ### 14. Why doesn't `catch` see the exception thrown in your `collect` block, and where do `retry` and `catch` go in a flow chain?
 
 `catch` only handles exceptions from upstream (the operators above it), so an exception in `collect { }` is below it and goes straight to the collecting coroutine. Order the chain as source, `retryWhen`, `map`, `catch`, and move risky collector work into `onEach` above `catch`.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-64010)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/why-doesnt-catch-see-the-exception-thrown-in-your-collect-block/)
 
 ### 15. How do `onStart`, `onCompletion` and `onEmpty` work, and where do you clear a loading flag so it also clears on error and cancellation?
 
@@ -163,7 +163,7 @@ Return `Flow<T>` when the data can change while someone is looking at it and the
 
 `stateIn` and `shareIn` collect a cold upstream once and re-broadcast it to many collectors; `SharingStarted` decides when that collection starts and stops. With `WhileSubscribed(5_000)` the upstream survives a rotation and stops 5 seconds after the last collector leaves.
 
-[Full answer →](https://irbisa.com/topic/kotlin-flow/#q-64012)
+[Full answer →](https://irbisa.com/topic/kotlin-flow/what-do-statein-and-sharein-do/)
 
 ### 18. Where should a screen's first load start: in the ViewModel's `init { }`, in a `LaunchedEffect`, or in a flow exposed with `stateIn`? What does each cost?
 

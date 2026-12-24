@@ -8,7 +8,7 @@ Hashing, two pointers, sliding window, stacks, binary search, heaps, graphs, and
 
 Big-O describes how running time or memory grows with the input size n, ignoring constant factors. `contains` is O(n) on a `List`, O(1) on average on a `HashSet`, and `binarySearch` on a sorted list is O(log n).
 
-[Full answer →](https://irbisa.com/topic/kotlin-coding-round/#q-74401)
+[Full answer →](https://irbisa.com/topic/kotlin-coding-round/what-is-big-o-notation/)
 
 ### 2. Given an `IntArray` and a target, return the indices of the two numbers that add up to it. How do you get from O(n²) to O(n)?
 
@@ -38,7 +38,7 @@ Walk the string once, counting how many times the current character repeats. Whe
 
 Walk the list with `prev`, `cur` and a saved `next`: remember `cur.next`, point `cur.next` back at `prev`, then step both forward. When `cur` becomes `null`, `prev` is the new head. O(n) time, O(1) extra memory.
 
-[Full answer →](https://irbisa.com/topic/kotlin-coding-round/#q-74406)
+[Full answer →](https://irbisa.com/topic/kotlin-coding-round/reverse-a-singly-linked-list-in-place/)
 
 ### 7. What is the time complexity of this function, and how do you bring it down to O(n)?
 
@@ -65,7 +65,7 @@ It is O(T · F): for each of the T tags, `tag in followed` scans the whole `foll
 
 Use a key that is equal for all anagrams: the word's letters sorted, so `eat`, `tea` and `ate` all map to `aet`, and `groupBy` does the rest. For n words of length k that is O(n · k log k); counting letters instead of sorting gives O(n · k).
 
-[Full answer →](https://irbisa.com/topic/kotlin-coding-round/#q-74408)
+[Full answer →](https://irbisa.com/topic/kotlin-coding-round/group-a-list-of-words-into-anagrams/)
 
 ### 9. Find the length of the longest substring without repeating characters in O(n), and walk through how the sliding window moves.
 
@@ -83,7 +83,7 @@ Kadane's algorithm: walk once, keeping the sum of the best run that ends at the 
 
 Sort by start, then walk once: if the next interval starts before the last merged one ends, extend that one's end to the larger of the two ends; otherwise start a new block. The sort costs O(n log n) and dominates, the walk is O(n).
 
-[Full answer →](https://irbisa.com/topic/kotlin-coding-round/#q-74411)
+[Full answer →](https://irbisa.com/topic/kotlin-coding-round/merge-overlapping-intervals-such-as-booking-slots-1-3-2-6-8-10-and-explain/)
 
 ### 12. Find the bug: this binary search for the first occurrence of `target` hangs forever on some inputs.
 
@@ -145,7 +145,7 @@ It prints `B`, `D`, `A`, `C`, `E`. `launch` only schedules a coroutine, which `r
 
 Start one `async` per URL inside `coroutineScope`, wrap each request in `withPermit { }` on a `Semaphore(4)`, and finish with `awaitAll()`. A hundred coroutines are cheap; the semaphore is what limits the requests, and `awaitAll` keeps the input order.
 
-[Full answer →](https://irbisa.com/topic/kotlin-coding-round/#q-74416)
+[Full answer →](https://irbisa.com/topic/kotlin-coding-round/download-100-images-with-at-most-4-requests-in-flight-at-a-time/)
 
 ### 17. Given Gradle modules and their dependencies, return an order to build them, or report the cycle that makes it impossible.
 

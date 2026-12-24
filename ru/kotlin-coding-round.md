@@ -8,7 +8,7 @@
 
 Big-O описывает, как растут время работы или память с ростом размера входа n, без учёта постоянных множителей. `contains` у `List` стоит O(n), у `HashSet` в среднем O(1), а `binarySearch` по отсортированному списку работает за O(log n).
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/#q-74401)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/what-is-big-o-notation/)
 
 ### 2. Дан `IntArray` и целевое число: верните индексы двух чисел, которые в сумме дают его. Как перейти от O(n²) к O(n)?
 
@@ -38,7 +38,7 @@ Big-O описывает, как растут время работы или п�
 
 Идите по списку с `prev`, `cur` и сохранённым `next`: запомните `cur.next`, направьте `cur.next` назад на `prev`, затем сдвиньте оба вперёд. Когда `cur` станет `null`, `prev` окажется новой головой. O(n) по времени, O(1) дополнительной памяти.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/#q-74406)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/reverse-a-singly-linked-list-in-place/)
 
 ### 7. Какова временная сложность этой функции и как довести её до O(n)?
 
@@ -65,7 +65,7 @@ fun followedTags(posts: List<Post>, followed: List<String>): List<String> {
 
 Возьмите ключ, одинаковый для всех анаграмм: отсортированные буквы слова, так что `eat`, `tea` и `ate` дают `aet`, а остальное сделает `groupBy`. Для n слов длины k это O(n · k log k); подсчёт букв вместо сортировки даёт O(n · k).
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/#q-74408)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/group-a-list-of-words-into-anagrams/)
 
 ### 9. Найдите длину самой длинной подстроки без повторяющихся символов за O(n) и покажите, как движется скользящее окно.
 
@@ -83,7 +83,7 @@ fun followedTags(posts: List<Post>, followed: List<String>): List<String> {
 
 Отсортируйте по началу, затем пройдите один раз: если следующий интервал начинается раньше, чем кончается последний объединённый, продлите конец последнего до большего из двух концов; иначе начните новый блок. Сортировка стоит O(n log n) и доминирует, проход занимает O(n).
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/#q-74411)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/merge-overlapping-intervals-such-as-booking-slots-1-3-2-6-8-10-and-explain/)
 
 ### 12. Найдите баг: этот бинарный поиск первого вхождения `target` на некоторых входных данных зависает навсегда.
 
@@ -145,7 +145,7 @@ fun main() {
 
 Запустите по одному `async` на URL внутри `coroutineScope`, оберните каждый запрос в `withPermit { }` у `Semaphore(4)` и закончите `awaitAll()`. Сотня корутин стоит дёшево; запросы ограничивает именно семафор, а `awaitAll` сохраняет порядок входа.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/#q-74416)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-coding-round/download-100-images-with-at-most-4-requests-in-flight-at-a-time/)
 
 ### 17. По списку Gradle-модулей и их зависимостей верните порядок сборки или сообщите о цикле, из-за которого собрать нельзя.
 

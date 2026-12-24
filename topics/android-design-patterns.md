@@ -20,13 +20,13 @@ Coupling is how much one class depends on how another works; cohesion is how clo
 
 Observer lets an object (the subject) notify any number of dependents when it changes, without knowing who they are. On Android that is every listener and callback, `LiveData`, and `Flow`, where collecting is subscribing and cancelling the coroutine is unsubscribing.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75603)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/what-is-the-observer-pattern/)
 
 ### 4. What is the Strategy pattern, and how do you write one in Kotlin?
 
 Strategy puts each variant of an algorithm behind one interface, so the caller picks or swaps it at runtime instead of branching. In Kotlin a stateless one-method strategy is often just a function type, and `Comparator` or `TimeInterpolator` are strategies you already pass around.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75604)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/what-is-the-strategy-pattern/)
 
 ### 5. What does this code print, and which SOLID principle does `Square` break?
 
@@ -58,7 +58,7 @@ It prints `20` and then `16`. `Square` breaks the Liskov substitution principle:
 
 No client should depend on methods it does not use: split a fat interface into small role interfaces, which one class can still implement together. Default methods only spare implementers the empty overrides; callers still depend on the whole interface.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75606)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/how-does-interface-segregation-apply-to-android-listeners-and-repositories/)
 
 ### 7. Should every class have an interface? When is an interface with a single implementation worth it?
 
@@ -70,13 +70,13 @@ No. An interface earns its place where the implementation must be swappable: a f
 
 A factory function hides how one object is built behind a name; Factory Method lets a subclass decide what to create by overriding a method the framework calls; Abstract Factory is one object that creates a whole family of related objects that must match each other.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75608)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/what-is-the-difference-between-a-factory-function-factory-method-and-abstract/)
 
 ### 9. Named and default arguments replace most Builders in Kotlin. When is a Builder still the right choice, and why do OkHttp and Retrofit keep one?
 
 A Builder still pays off when an object is configured step by step in different places, when `build()` must validate options together, when you derive variants from an existing object, and when a library API must stay binary compatible; OkHttp and Retrofit hit all four.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75609)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/named-and-default-arguments-replace-most-builders-in-kotlin/)
 
 ### 10. Find the bug: image requests to a third-party CDN carry the user's access token.
 
@@ -101,7 +101,7 @@ val cdnClient = base.build()
 
 By intent: an Adapter changes the interface so incompatible code fits together, a Decorator keeps the interface and adds behaviour, a Proxy keeps the interface and controls access to the real object, and a Facade puts one simpler interface in front of a whole subsystem.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75611)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/adapter-decorator-proxy-and-facade-all-wrap-another-object/)
 
 ### 12. What are Flyweight and Object Pool, and why do `Drawable.mutate()` and `Message.obtain()` exist?
 
@@ -137,7 +137,7 @@ Make each state a sealed subtype that carries only its own data, and put every t
 
 An interface whose methods each type implements is open to new types and closed to new operations; a sealed hierarchy with `when` is the reverse, since a new operation is just a new function and a new subtype breaks every `when` at compile time. Choose by which axis changes more often.
 
-[Full answer →](https://irbisa.com/topic/android-design-patterns/#q-75617)
+[Full answer →](https://irbisa.com/topic/android-design-patterns/open-closed-in-kotlin-when-is-a-sealed-hierarchy-with-when-a-better-design-than/)
 
 ### 18. Every screen in your app extends a `BaseActivity` that is five levels deep. What goes wrong, and how do you refactor it into composition?
 
