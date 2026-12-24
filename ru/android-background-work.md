@@ -8,19 +8,19 @@ WorkManager, foreground-сервисы, типы сервисов, AlarmManager,
 
 `Service` представляет собой компонент приложения для работы без UI. Он работает в главном потоке и сам никаких потоков не создаёт. Started-сервис живёт, пока его не остановят, bound-сервис живёт, пока к нему привязаны клиенты, а foreground-сервис работает как started-сервис с видимым уведомлением.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67717)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-is-a-service-how-do-started-bound-and-foreground-services-differ/)
 
 ### 2. Что такое WorkManager, что он гарантирует и чего не обещает?
 
 WorkManager является Jetpack API для отложенной работы, которая обязана завершиться: он сохраняет каждый запрос, перезапускает его после смерти процесса и перезагрузки, следит за ограничениями и повторами. Он гарантирует, что работа когда-нибудь выполнится, но никогда не гарантирует, когда именно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67701)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-is-workmanager-what-does-it-guarantee/)
 
 ### 3. Чем `OneTimeWorkRequest` отличается от `PeriodicWorkRequest` и почему периодическую работу нельзя запускать каждые пять минут?
 
 `OneTimeWorkRequest` выполняется один раз и приходит в финальное состояние; `PeriodicWorkRequest` повторяется, пока его не отменят. Период не может быть меньше 15 минут (это нижняя граница системного планировщика задач), и меньшее значение поднимается до 15 с одним лишь предупреждением в логе.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67702)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-is-the-difference-between-onetimeworkrequest-and-periodicworkrequest/)
 
 ### 4. Как передать входные данные в Worker и получить результат обратно и почему нельзя передать картинку на 2 МБ через `Data`?
 
@@ -32,7 +32,7 @@ WorkManager является Jetpack API для отложенной работ�
 
 Задайте два вопроса: должна ли работа пережить уход из приложения и нужен ли ей точный момент или присутствие пользователя? Работу, привязанную к экрану, запускайте в корутине; отложенную, но обязательную ставьте в WorkManager; длительную и видимую выносите в foreground-сервис; для точного времени берите `AlarmManager`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67718)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/how-do-you-choose-between-a-coroutine-workmanager-a-foreground-service/)
 
 ### 6. Этот `Service` выполняет ночную синхронизацию, а Activity привязывается к нему, чтобы читать прогресс. Что здесь не так и что должно выполнять синхронизацию?
 
@@ -61,7 +61,7 @@ context.startService(Intent(context, SyncService::class.java))
 
 Каждый запрос хранится строкой в собственной Room-базе WorkManager, а планировщики передают его системному `JobScheduler` или запускают прямо в процессе, пока приложение живо. При каждом старте и после загрузки устройства WorkManager сверяет свою базу с системой, поэтому перезапуск ничего не теряет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67719)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/how-does-workmanager-work-under-the-hood/)
 
 ### 8. Этот `Worker` копирует файлы после остановки WorkManager. Почему, и как `Worker`, `CoroutineWorker` и `ListenableWorker` реагируют на остановку?
 
@@ -105,7 +105,7 @@ class UploadWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params)
 
 Под ограничениями понимают условия вроде типа сети, зарядки, «батарея или память не на исходе», которые должны выполняться до старта и отслеживаются всё время выполнения. Если одно пропадает посреди работы, WorkManager останавливает Worker, возвращает работу в ENQUEUED и позже перезапускает её с начала.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67704)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/how-do-workmanager-constraints-work/)
 
 ### 11. Этот код выполняется в `Application.onCreate`. Почему у пользователей дублируются синхронизации и почему новый двухчасовой интервал так и не вступает в силу?
 
@@ -141,25 +141,25 @@ wm.enqueueUniquePeriodicWork(
 
 Внутри Worker вызывайте `setProgress(workDataOf(...))`, а `WorkInfo.progress` наблюдайте через Flow по уникальному имени работы. Работа дольше десяти минут или видимая пользователю вызывает `setForeground()`, и WorkManager выполняет её в foreground-сервисе с уведомлением.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67709)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/how-do-you-show-progress-from-a-long-running-worker/)
 
 ### 15. Что даёт `setExpedited` и что решает `OutOfQuotaPolicy`?
 
 `setExpedited` просит систему запустить one-time запрос как можно скорее за счёт ограниченной квоты приложения. `OutOfQuotaPolicy` решает, что делать, когда квота кончилась: выполнить запрос как обычную работу или выбросить.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67710)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-does-setexpedited-give-you/)
 
 ### 16. Что изменилось для foreground-сервисов в Android 12, 14 и 15 и чего требует тип foreground-сервиса?
 
 Android 12 запретил запускать foreground-сервис из фона, кроме исключений. Android 14 сделал обязательным объявленный тип с подходящим разрешением и тем же типом в `startForeground`. Android 15 добавил суточные лимиты времени для `dataSync` и `mediaProcessing`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67711)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-changed-for-foreground-services-in-android-12-14-and-15/)
 
 ### 17. Что такое Doze mode и App Standby buckets и какие ограничения фоновой работы Android добавил начиная с 8.0?
 
 Doze откладывает задачи, будильники и доступ к сети на простаивающем устройстве без зарядки до коротких окон обслуживания; App Standby buckets распределяют запуски задач и будильников между приложениями по тому, как давно пользователь ими пользовался.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67720)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/what-are-doze-mode-and-app-standby-buckets/)
 
 ### 18. Найдите баг: трекинг пробежки работает в офисном Wi-Fi, но на слабой мобильной сети приложение падает через несколько секунд после нажатия «Старт».
 
@@ -189,7 +189,7 @@ class RunTrackingService : Service() {
 
 Поставить точный будильник через `setAlarmClock`, получить разрешение на точные будильники и в boot-ресивере заново построить все будильники из своей базы: `AlarmManager` забывает их при перезагрузке и обновлении приложения.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67713)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/how-do-you-build-an-alarm-clock-that-still-rings-at-6-00-after-the-phone-spent/)
 
 ### 20. Ночная синхронизация стабильно работает на Pixel, но не запускается на многих телефонах Xiaomi и Samsung. Почему и что с этим реально можно сделать?
 
@@ -201,7 +201,7 @@ class RunTrackingService : Service() {
 
 Push служит сигналом «проснись», а не самой работой: `onMessageReceived` ставит уникальную задачу WorkManager и возвращает управление, а с высоким приоритетом отправляются только сообщения, которые действительно не могут ждать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/#q-67715)
+[Полный ответ →](https://irbisa.com/ru/topic/android-background-work/the-client-must-pull-new-data-as-soon-as-the-server-changes-it/)
 
 ### 22. Один пользователь говорит, что воркер синхронизации никогда не запускается, а у вас не воспроизводится. Как узнать, что планировщик на самом деле сделал с задачей?
 

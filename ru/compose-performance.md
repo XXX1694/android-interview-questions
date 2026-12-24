@@ -8,13 +8,13 @@
 
 Делать композицию дешёвой и редкой: давать lazy-спискам `key` и `contentType`, кешировать тяжёлую работу через `remember`, читать быстро меняющееся состояние как можно позже и как можно ниже по дереву, а оценивать результат только на release-сборке.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67917)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/before-you-open-a-profiler-what-do-you-do-by-default-to-keep-a-compose-screen/)
 
 ### 2. Почему список на Compose дёргается в debug-сборке и плавно скроллится в release, и какую сборку профилировать вместо debug?
 
 Debug-сборка запускает рантайм Compose без R8 и с выключенными оптимизациями ART, поэтому она может быть в разы медленнее того, что получают пользователи: jank, замеренный там, в release может вообще не существовать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67918)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/why-does-a-compose-list-stutter-in-a-debug-build-and-scroll-smoothly-in-release/)
 
 ### 3. Что не так с этим composable и почему экран держит процессор занятым, хотя на нём ничего не меняется?
 
@@ -79,31 +79,31 @@ fun ContactList(contacts: List<Contact>, query: String) {
 
 `key` отвечает за идентичность, а `contentType` отвечает за переиспользование: без него любая строка подходит под любой освободившийся слот, так что слот из-под текстовой строки достанется строке с фото, и рантайм выбросит всё поддерево вместо того, чтобы обновить его.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67906)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/what-do-key-and-contenttype-each-control-in-a-lazycolumn/)
 
 ### 7. Layout Inspector показывает 300 рекомпозиций у шапки, содержимое которой никогда не меняется. Как читать это число и дойти от него до чтения состояния?
 
 Счётчик рекомпозиций показывает, сколько раз restart scope реально перезапустился, и 300 у статичной шапки означают, что её инвалидировали 300 раз; соседняя колонка Skips говорит, удалось ли рантайму пропустить тело.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67908)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/the-layout-inspector-shows-300-recompositions-on-a-header-whose-content-never/)
 
 ### 8. Экран ленты перекомпонуется гораздо чаще, чем должен. Как заставить сам Compose-компилятор назвать виновный параметр?
 
 Включите отчёты и метрики компилятора в блоке `composeCompiler`, соберите тот вариант, который выпускаете, и откройте `<module>-composables.txt`: там каждый composable напечатан с заголовком `restartable`/`skippable`, а каждый параметр помечен как `stable` или `unstable`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67907)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/your-feed-screen-recomposes-far-more-than-it-should/)
 
 ### 9. Что делает тип стабильным в Compose и что на самом деле обещают `@Stable` и `@Immutable`?
 
 Тип стабилен, когда Compose может доверять `equals` в вопросе «изменился ли он», а любое изменение публичного свойства сообщается через snapshot-состояние; `@Immutable` обещает, что не меняется ничего, а `@Stable` обещает, что изменения идут через snapshot-состояние.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67902)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/what-makes-a-type-stable-in-compose/)
 
 ### 10. Strong skipping включён по умолчанию с Compose-компилятора из Kotlin 2.0.20. Что он изменил и что по-прежнему не чинит?
 
 Strong skipping делает пропускаемым любой restartable-composable: нестабильные параметры сравниваются по идентичности ссылки вместо полного отказа от пропуска, а лямбды мемоизируются автоматически.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67903)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/strong-skipping-has-been-the-default-since-the-compose-compiler-shipped/)
 
 ### 11. `progress` меняется каждый кадр. Почему `Controls` тоже рекомпозируется каждый кадр и как это исправить, не получив устаревший колбэк?
 
@@ -123,7 +123,7 @@ Strong skipping мемоизирует лямбду, но с ключом по �
 
 Он переписывает каждый composable в обычный код со скрытыми `$composer` и битовой маской `$changed`, оборачивает тело в группы slot table и добавляет логику пропуска и перезапуска; так Compose запоминает значения по позиции.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67921)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/what-does-the-compose-compiler-plugin-do-to-a-composable-function/)
 
 ### 13. Когда `wide` переключается (складной телефон раскладывается, меняется размер окна), `Column` меняется на `Row`, и видеоплеер начинает с нуля. Как перенести поддерево к новому родителю, не потеряв состояние?
 
@@ -153,7 +153,7 @@ Strong skipping мемоизирует лямбду, но с ключом по �
 
 На первом проходе всё холодное: ART интерпретирует код, который никогда не компилировался, классы загружаются на потоке кадра, а slot table, узлы layout и кеши строятся с нуля. Baseline Profile чинит часть с кодом; для остального нужно меньше разных раскладок элемента.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67914)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/a-freshly-installed-build-janks-through-the-first-scroll-of-a-compose-list/)
 
 ### 18. Счётчики рекомпозиций чистые, но кадры всё равно опаздывают, а время висит на RenderThread. Где Compose-интерфейс обычно жжёт время GPU?
 
@@ -165,4 +165,4 @@ Strong skipping мемоизирует лямбду, но с ключом по �
 
 Ставьте два разных по характеру гейта: полностью детерминированный дифф метрик компилятора, отрабатывающий за секунды на каждом PR, и Macrobenchmark-скролл на одном фиксированном устройстве, который что-то значит только тогда, когда вы обуздали шум.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/#q-67915)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-performance/how-do-you-stop-a-compose-performance-regression-from-merging/)

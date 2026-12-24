@@ -14,7 +14,7 @@ CI builds and tests every merged change; continuous delivery keeps every green b
 
 A mobile pipeline is really two: a fast lane that must finish while the reviewer is still looking at the PR, and a slow lane that may take an hour.
 
-[Full answer →](https://irbisa.com/topic/mobile-cicd/#q-5301)
+[Full answer →](https://irbisa.com/topic/mobile-cicd/what-does-a-ci-cd-pipeline-for-a-mobile-app-look-like-from-lint-to-store-upload/)
 
 ### 3. What is Fastlane and what does it automate?
 

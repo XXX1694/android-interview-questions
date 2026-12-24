@@ -50,13 +50,13 @@ Hide the vendor SDK behind your own `Analytics` interface, assert on a fake in u
 
 Each event must be persisted to disk right after `track()` (on a background writer, never the main thread), and the queue must survive process death, retry with backoff and delete rows only after the server accepts them. An in-memory list loses the whole session on force-quit.
 
-[Full answer →](https://irbisa.com/topic/mobile-analytics/#q-68604)
+[Full answer →](https://irbisa.com/topic/mobile-analytics/users-ride-a-tunnel-for-forty-minutes-and-force-quit-the-app-at-the-end/)
 
 ### 9. A batch upload times out, the client retries it, and purchases jump six percent overnight. How do you make retries safe?
 
 Give every event its own id when `track()` is called, store it with the event, and let the server drop duplicates by that id. Then the client can retry as often as it likes.
 
-[Full answer →](https://irbisa.com/topic/mobile-analytics/#q-68606)
+[Full answer →](https://irbisa.com/topic/mobile-analytics/a-batch-upload-times-out-the-client-retries-it-and-purchases-jump-six-percent/)
 
 ### 10. A user's device clock is two days fast and their events land in the future. Which timestamp does analysis use?
 
@@ -74,7 +74,7 @@ They divide by different things: a user counts as crashed for the whole window i
 
 A freeze is the OS deciding the app is unresponsive, so the record comes from the platform, not your crash handler: Play vitals and `ApplicationExitInfo` on Android. The crash-free figure never includes them.
 
-[Full answer →](https://irbisa.com/topic/mobile-analytics/#q-68608)
+[Full answer →](https://irbisa.com/topic/mobile-analytics/crashlytics-says-99-9-crash-free-yet-the-store-reviews-say-the-app-freezes/)
 
 ### 13. A support ticket says an upload silently failed on one phone, and the crash dashboard shows nothing. What do you record so the next one is reproducible?
 
@@ -116,7 +116,7 @@ Not yet: check the result by device tier first. A net +3% can hide a loss on low
 
 Aggregate on the device first, and if you still must sample, sample users, not events. A coin flip per event keeps step one for one person and step three for another, so every conversion rate built from it is wrong.
 
-[Full answer →](https://irbisa.com/topic/mobile-analytics/#q-68615)
+[Full answer →](https://irbisa.com/topic/mobile-analytics/your-analytics-bill-tripled-the-month-you-added-an-impression-event/)
 
 ### 20. A fifth of users decline analytics consent and the DAU chart drops that day. What can you still measure, and what happens to events already queued?
 

@@ -8,31 +8,31 @@ Keychain/Keystore, secure storage, certificate pinning, jailbreak/root, App Tran
 
 I use the OWASP Mobile Top 10 (2024) as a checklist of controls: no embedded secrets or plain-text storage, authorization on the server, TLS without trust-all, validated deep links and non-exported components, vetted SDKs, and R8 as a cost-raiser only.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-5201)
+[Full answer →](https://irbisa.com/topic/mobile-security/which-owasp-mobile-top-10-risks-do-you-actually-check-for-in-an-android-app/)
 
 ### 2. What is the difference between hashing, encryption and encoding, and where does the encryption key live on Android?
 
 Encoding changes the format and anyone can reverse it, encryption hides data from anyone without the key, and hashing is a one-way fingerprint that cannot be reversed at all. On Android the encryption key lives in the `AndroidKeyStore`, never in the code.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-65215)
+[Full answer →](https://irbisa.com/topic/mobile-security/what-is-the-difference-between-hashing-encryption-and-encoding/)
 
 ### 3. How do you keep an API key out of git and out of the APK, and when is hiding it not enough?
 
 Keep it out of git by reading it from `local.properties` or a CI secret at build time. Anything compiled into the APK is still public, so a key that grants real power stays on your server and the app calls your backend instead.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-65206)
+[Full answer →](https://irbisa.com/topic/mobile-security/how-do-you-keep-an-api-key-out-of-git-and-out-of-the-apk/)
 
 ### 4. A release build turns out to be talking to the staging server over plain http. What is supposed to stop that on each platform, and who switched it off?
 
 Both platforms block cleartext HTTP by default, so a release build that sends it carries an opt-out somebody committed: an Android network security config, or an ATS exception in `Info.plist`.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-65207)
+[Full answer →](https://irbisa.com/topic/mobile-security/a-release-build-turns-out-to-be-talking-to-the-staging-server-over-plain-http/)
 
 ### 5. How does the app decide a server certificate is genuine, and how do you pin it on Android?
 
 The TLS stack checks that the certificate chain is signed up to a root CA the device trusts, is within its validity dates and names the host you dialled. Pinning narrows that further: only a certificate carrying a public key you shipped is accepted.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-5202)
+[Full answer →](https://irbisa.com/topic/mobile-security/how-does-the-app-decide-a-server-certificate-is-genuine/)
 
 ### 6. A teammate added this so the app works against a staging server with a self-signed certificate. What does it do to the release build?
 
@@ -169,7 +169,7 @@ A passkey is a key pair bound to your domain and held by the platform, so the ap
 
 Generate the key inside secure hardware and never hold it yourself: the Android Keystore and the iOS Secure Enclave only let your app ask the key to sign or decrypt, and key attestation lets your server verify that this is really the case.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-5204)
+[Full answer →](https://irbisa.com/topic/mobile-security/where-does-a-private-key-actually-live-on-android-and-ios/)
 
 ### 18. Your app unlocks itself when the biometric API returns true. What is wrong with that, and what does a correct flow look like?
 
@@ -187,7 +187,7 @@ R8 renames your classes and members and strips unused code, but strings, framewo
 
 Device encryption (file-based on Android, Data Protection on iOS) protects a phone that is off or not yet unlocked after boot. After that your files are readable by anything running as your app, so app-level encryption helps only when its key has a property the OS key lacks.
 
-[Full answer →](https://irbisa.com/topic/mobile-security/#q-65203)
+[Full answer →](https://irbisa.com/topic/mobile-security/the-device-storage-is-already-encrypted-by-the-os/)
 
 ### 21. Your WebView exposes a `@JavascriptInterface` object so the page can fetch the auth token. What is wrong with that, and what replaced it?
 

@@ -8,7 +8,7 @@
 
 `Flow` описывает асинхронный поток значений, построенный на suspend-функциях. Холодный flow ничего не делает до вызова `collect` и заново запускает продюсер для каждого подписчика; горячий flow (`StateFlow`, `SharedFlow`, `Channel`) эмитит независимо от того, слушает ли его кто-нибудь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-4004)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/what-is-flow-and-what-is-the-difference-between-a-cold-and-a-hot-stream/)
 
 ### 2. Чем `Flow` отличается от `Sequence` и почему внутри билдера `sequence { }` нельзя вызвать `delay`?
 
@@ -26,7 +26,7 @@
 
 `StateFlow` нужен для стейта экрана: он всегда хранит текущее значение, требует начальное и пропускает равные значения. `SharedFlow` даёт настраиваемую рассылку без текущего значения, для событий, которые должен увидеть каждый подписчик.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-4005)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/what-is-the-difference-between-stateflow-and-sharedflow/)
 
 ### 5. Найдите баг: после нажатия «Добавить» товар попадает в корзину, но список на экране не обновляется.
 
@@ -73,7 +73,7 @@ class InboxFragment : Fragment(R.layout.fragment_inbox) {
 
 `Channel` представляет собой горячую очередь между корутинами: `send` кладёт элемент, `receive` забирает его, и каждый элемент достаётся ровно одному получателю. `Flow` является холодным описанием, которое запускается заново для каждого сборщика, а канал существует сам по себе, даже когда никто не получает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-74204)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/what-is-a-channel-how-does-it-differ-from-a-flow/)
 
 ### 8. На каком потоке выполняется каждый пронумерованный шаг этого flow и как работает `flowOn`?
 
@@ -127,7 +127,7 @@ fun main() = runBlocking {
 
 `flatMapLatest`: когда приходит новый запрос, он отменяет запрос для старого, и устаревшие результаты не могут перезаписать свежие. Вокруг него `debounce` ждёт паузы в наборе, а `distinctUntilChanged` отбрасывает повторный запрос.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-64001)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/flatmapconcat-flatmapmerge-or-flatmaplatest/)
 
 ### 12. Чем отличаются `debounce`, `sample` и throttle-first и что из них подходит для строки поиска, потока с датчика и кнопки «Оплатить»?
 
@@ -139,13 +139,13 @@ fun main() = runBlocking {
 
 По умолчанию ничего не теряется: `emit` приостанавливается, пока сборщик не обработает предыдущее значение, и продюсер замедляется до его темпа. `buffer` даёт им работать одновременно, `conflate` оставляет только новейшее значение, `collectLatest` отменяет медленный обработчик при новом.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-64002)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/a-flow-emits-faster-than-the-collector-can-process/)
 
 ### 14. Почему `catch` не видит исключение из блока `collect` и где в цепочке flow должны стоять `retry` и `catch`?
 
 `catch` обрабатывает только исключения апстрима (операторов выше себя), а исключение в `collect { }` находится ниже и уходит прямо в собирающую корутину. Стройте цепочку так: источник, `retryWhen`, `map`, `catch`, а рискованную работу сборщика переносите в `onEach` выше `catch`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-64010)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/why-doesnt-catch-see-the-exception-thrown-in-your-collect-block/)
 
 ### 15. Как работают `onStart`, `onCompletion` и `onEmpty` и где сбрасывать флаг загрузки, чтобы он сбрасывался и при ошибке, и при отмене?
 
@@ -163,7 +163,7 @@ fun main() = runBlocking {
 
 `stateIn` и `shareIn` один раз собирают холодный апстрим и раздают его многим подписчикам; `SharingStarted` решает, когда этот сбор начинается и заканчивается. С `WhileSubscribed(5_000)` апстрим переживает поворот экрана и останавливается через 5 секунд после ухода последнего подписчика.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/#q-64012)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-flow/what-do-statein-and-sharein-do/)
 
 ### 18. Где должна стартовать первая загрузка экрана: в `init { }` ViewModel, в `LaunchedEffect` или во flow, отданном через `stateIn`? Чего стоит каждый вариант?
 

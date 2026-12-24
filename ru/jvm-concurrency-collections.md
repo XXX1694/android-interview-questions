@@ -8,43 +8,43 @@
 
 Процесс представляет собой запущенную программу со своей памятью; потоки работают внутри процесса, делят его кучу, и у каждого есть свой стек. Поток JVM всегда находится в одном из шести состояний: `NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING` или `TERMINATED`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74301)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/what-is-the-difference-between-a-process-and-a-thread/)
 
 ### 2. Где в JVM живут локальные переменные, примитивы и объекты, в стеке или в куче, и что из этого могут делить два потока?
 
 У каждого потока свой стек кадров вызовов с локальными переменными, параметрами и ссылками; все объекты лежат в одной куче, общей для всех потоков. Локальный `Int` принадлежит только своему потоку, а любой объект, до которого могут добраться два потока, становится общим и требует синхронизации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74302)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/where-do-local-variables-primitives-and-objects-live-in-the-jvm-stack-or-heap/)
 
 ### 3. Как до корутин Android-приложения уводили работу с главного потока (`Thread`, `HandlerThread`, `Executor`, `AsyncTask`), и почему `AsyncTask` объявили устаревшим?
 
 Через голый `Thread`, `HandlerThread` со своим `Looper`, `ExecutorService` плюс `Handler` главного потока или `AsyncTask`, который упаковывал эту пару. `AsyncTask` объявлен устаревшим в API 30: он приводил к утечкам Activity, терял результаты при повороте и вёл себя по-разному на разных версиях Android.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74303)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/before-coroutines-how-did-android-apps-move-work-off-the-main-thread-thread/)
 
 ### 4. `ArrayList` или `LinkedList`: сколько стоят `get`, `add` и `remove` в каждом, и почему `ArrayList` почти всегда быстрее?
 
 `ArrayList` устроен как растущий массив: `get(i)` за O(1), добавление в конец за амортизированное O(1), вставка или удаление в середине за O(n). `LinkedList` представляет собой цепочку узлов: O(1) на обоих концах, но O(n), чтобы дойти до индекса. На практике `ArrayList` всё равно выигрывает: один компактный массив хорошо ложится в кеш процессора.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74304)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/arraylist-vs-linkedlist-what-do-get-add-and-remove-cost-in-each/)
 
 ### 5. `HashMap`, `LinkedHashMap` или `TreeMap` (и их множества): какой порядок и какую стоимость поиска даёт каждый, и что возвращает `mutableMapOf()`?
 
 `HashMap` даёт поиск в среднем за O(1) без определённого порядка, `LinkedHashMap` вдобавок сохраняет порядок вставки, а `TreeMap` держит ключи отсортированными за O(log n) на операцию. Множества устроены так же. `mapOf`, `mutableMapOf`, `setOf` и `mutableSetOf` в Kotlin возвращают связанные версии.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74305)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/hashmap-linkedhashmap-or-treemap-and-their-sets/)
 
 ### 6. Как `HashMap` устроен внутри: бакеты, `hashCode` и `equals`, коллизии, load factor, ресайз и превращение бакета в дерево?
 
 `HashMap` хранит массив бакетов: `hashCode` ключа выбирает бакет, а `equals` находит запись внутри него. Ключи из одного бакета образуют связный список, который после 8 записей превращается в красно-чёрное дерево, а массив удваивается, когда мапа заполнена на 75%.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74306)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/how-does-hashmap-work-internally/)
 
 ### 7. Что такое happens-before в модели памяти Java, и что гарантируют `synchronized`, `@Volatile` и `AtomicInteger`?
 
 Happens-before определяет в Java Memory Model, когда один поток обязан увидеть записи другого; без такого ребра JIT и процессор могут кешировать или переставлять их. `synchronized` даёт взаимоисключение и видимость, `@Volatile` видимость одного поля, `AtomicInteger` атомарное чтение-изменение-запись.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74307)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/what-is-happens-before-in-the-java-memory-model/)
 
 ### 8. Найдите баг: `stop()` выставляет `running = false`, но иногда рабочий поток так и не выходит из цикла.
 
@@ -76,7 +76,7 @@ class Worker {
 
 Поток просят остановиться, и он останавливается сам: `interrupt()` лишь выставляет флаг целевому потоку. Блокирующие вызовы вроде `sleep`, `wait`, `join` и `BlockingQueue.take` реагируют на него, бросая `InterruptedException`; код, который никогда не блокируется, должен сам проверять `isInterrupted`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74309)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/how-do-you-stop-a-thread-correctly-what-does-interrupt-actually-do/)
 
 ### 10. `synchronized`, `ReentrantLock` или `ReentrantReadWriteLock`: что добавляет явная блокировка, и что значит «реентерабельная»?
 
@@ -110,13 +110,13 @@ fun transfer(from: Account, to: Account, amount: Long) {
 
 Берите `BlockingQueue`: `put` блокируется, пока очередь полна, `take` блокируется, пока она пуста, а всю синхронизацию делает библиотека. `wait`/`notify` служат примитивом под ней, и `wait()` должен стоять в цикле `while`, потому что поток может проснуться, когда его условие всё ещё ложно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74312)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/how-do-you-hand-work-from-producer-threads-to-a-consumer-thread/)
 
 ### 13. Как работает пул потоков, чем отличаются `newFixedThreadPool`, `newCachedThreadPool` и `newSingleThreadExecutor`, и что происходит, когда задачи копятся?
 
 Пул держит потоки живыми и кормит их задачами из очереди, так что за создание потока вы платите один раз. Три фабрики возвращают один и тот же `ThreadPoolExecutor` с разными настройками: n потоков и неограниченная очередь, сколько угодно потоков без очереди или один поток и неограниченная очередь.
 
-[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/#q-74313)
+[Полный ответ →](https://irbisa.com/ru/topic/jvm-concurrency-collections/how-does-a-thread-pool-work-how-do-newfixedthreadpool-newcachedthreadpool/)
 
 ### 14. `ConcurrentHashMap`, `Collections.synchronizedMap` и `CopyOnWriteArrayList`: как каждый обеспечивает потокобезопасность, и чего это стоит?
 

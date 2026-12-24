@@ -47,7 +47,7 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
 
 По одному этому вызову это никак не определить: он возвращает `true` только после отказа, который ещё можно пересмотреть, и `false` как до первого запроса, так и после окончательного отказа. Записывайте результат собственного запроса: отказ при `false` у rationale означает «заблокировано, ведите в Настройки».
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-permissions-privacy/#q-69603)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-permissions-privacy/shouldshowrequestpermissionrationale-returns-false-both-on-a-fresh-install/)
 
 ### 6. Какие фичи можно сделать вообще без запроса dangerous-разрешения, переложив работу на системный компонент?
 
@@ -119,7 +119,7 @@ fun openInMaps(context: Context, lat: Double, lng: Double) {
 
 Манифесты библиотек мёржатся в ваш, поэтому любая зависимость может добавить `<uses-permission>`, которого никто в команде не писал. Смёрженный манифест показывает разрешение, а отчёт manifest merger называет библиотеку, из которой оно пришло.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-permissions-privacy/#q-69613)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-permissions-privacy/a-minor-sdk-update-adds-read-phone-state-to-your-release-manifest/)
 
 ### 13. Что требует форма Data safety в Play и как на ответы влияют сторонние SDK?
 

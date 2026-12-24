@@ -32,7 +32,7 @@ App Store Connect, Play Console, реджекты ревью, phased release, ф
 
 APK представляет собой устанавливаемый пакет, а AAB служит форматом публикации, который установить нельзя. Play превращает его в базовый APK и split-APK по ABI, плотности экрана и языку, подписывает их ключом подписи приложения и отдаёт каждому устройству только нужное.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-release-store/#q-68509)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-release-store/what-is-the-difference-between-an-apk-and-an-android-app-bundle/)
 
 ### 6. Маркетинг хочет сегодня новое описание и скриншоты, а новой сборки нет. Что можно поменять в каждом сторе без неё?
 
@@ -44,7 +44,7 @@ APK представляет собой устанавливаемый паке�
 
 Каждый год Play требует, чтобы новые приложения и обновления таргетили свежий API level: с 31 августа 2026 года это API 36 (Android 16). Если пропустите срок, Play не примет загрузку, а приложение, отставшее ещё сильнее, перестанет предлагаться новым пользователям на новых устройствах.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-release-store/#q-68511)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-release-store/what-are-google-plays-target-api-level-requirements/)
 
 ### 8. Как работают staged rollout в Play и phased release в Apple и что остановка раскатки делает с уже обновившимися пользователями?
 

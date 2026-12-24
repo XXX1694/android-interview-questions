@@ -8,25 +8,25 @@ Room, DataStore, SharedPreferences, EncryptedSharedPreferences, файлы. Midd
 
 Выбор зависит от формы данных: DataStore подходит для небольших настроек, Room для структурированных данных с запросами, приватные файлы для бинарных данных и документов, MediaStore или системный пикер для файлов, видимых пользователю, а Keystore для ключей, которыми шифруется остальное.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4601)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-ways-are-there-to-store-data-on-android/)
 
 ### 2. Чем отличаются директории приложения `filesDir`, `cacheDir`, `noBackupFilesDir` и `getExternalFilesDir()`?
 
 `filesDir`, `cacheDir` и `noBackupFilesDir` относятся к приватному внутреннему хранилищу; `getExternalFilesDir()` принадлежит приложению, но лежит на общем томе. Они различаются тем, может ли система их удалить и копирует ли их Auto Backup.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64615)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-is-the-difference-between-filesdir-cachedir-nobackupfilesdir/)
 
 ### 3. SharedPreferences: чем отличаются `commit()` и `apply()`, и потокобезопасны ли они?
 
 `commit()` синхронно пишет на диск в вызывающем потоке и возвращает `true` или `false`; `apply()` сразу обновляет map в памяти, пишет на диск в фоне и ничего не сообщает. Внутри одного процесса оба потокобезопасны.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64607)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/sharedpreferences-what-is-the-difference-between-commit-and-apply/)
 
 ### 4. Что такое Room, из каких частей он состоит и зачем он вместо «голого» SQLite?
 
 Room представляет собой слой Jetpack поверх SQLite: таблицы описываются через `@Entity`, запросы через `@Dao`, база через `@Database`, а Room генерирует код и проверяет SQL при компиляции.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4602)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-is-room-what-are-its-main-parts/)
 
 ### 5. После `add()` новая задача появляется, только если уйти с экрана и вернуться. Что не так с этим кодом?
 
@@ -57,7 +57,7 @@ class TaskViewModel(private val dao: TaskDao) : ViewModel() {
 
 DataStore исправляет то, что сломано в SharedPreferences: чтение идёт через `Flow`, запись выполняется атомарными suspend-транзакциями, а ошибки приходят исключениями, а не теряются. Preferences DataStore даёт key-value без схемы; Proto DataStore хранит один типизированный объект.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4604)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/why-replace-sharedpreferences-with-datastore/)
 
 ### 7. Этот код читает тему из DataStore перед показом UI. Что с ним не так и как сделать правильно?
 
@@ -105,13 +105,13 @@ class SettingsViewModel(app: Application) : AndroidViewModel(app) {
 
 Запрос выполняет дисковый I/O на десятки миллисекунд, поэтому для блокирующих вызовов DAO Room бросает `IllegalStateException: Cannot access database on the main thread`. `suspend`- и `Flow`-методы DAO безопасно вызывать с главного потока: Room сам переносит работу на свои executor'ы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64613)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/why-does-room-refuse-queries-on-the-main-thread-and-on-which-threads-do-suspend/)
 
 ### 10. Что такое `TypeConverter` в Room и какие у них ограничения?
 
 SQLite хранит только целые числа, вещественные, текст и блобы, поэтому для других типов, например `Instant` или списка, пишется пара `@TypeConverter`, которая переводит значение в поддерживаемый тип и обратно, и регистрируется через `@TypeConverters`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4603)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-are-room-typeconverters/)
 
 ### 11. Как смоделировать связи один-ко-многим и многие-ко-многим в Room и зачем такому запросу `@Transaction`?
 
@@ -129,13 +129,13 @@ SQLite хранит только целые числа, вещественные
 
 Room хранит в файле базы `version` и хеш схемы. При открытии он прогоняет миграции до текущей версии и сравнивает хеш со скомпилированной схемой; это падение значит, что они расходятся: схему изменили без повышения версии или миграция создала немного другую таблицу.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64611)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/how-do-room-migrations-work/)
 
 ### 14. Как протестировать DAO Room и как протестировать миграцию?
 
 DAO тестируют на настоящей in-memory базе, а не на моке, потому что ценность Room заключается в SQL, который он генерирует. Миграцию тестируют через `MigrationTestHelper`: он строит старую схему по экспортированному JSON, прогоняет вашу миграцию и проверяет результат.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64602)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/how-do-you-test-a-room-dao/)
 
 ### 15. Во время синхронизации `Flow` списка постоянно переэмитит и экран мерцает, хотя изменилось несколько строк. Почему и как это исправить?
 
@@ -186,13 +186,13 @@ class CartRepository(private val dao: CartDao) {
 
 Сгенерируйте AES-ключ в Android Keystore, зашифруйте им токен и храните только шифротекст в DataStore, файле или Room. `EncryptedSharedPreferences` делал эту обёртку за вас, но `androidx.security:security-crypto` объявлена устаревшей.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4606)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/how-do-you-store-an-auth-token-securely-on-android/)
 
 ### 18. Что такое scoped storage и как сохранить экспортированный PDF так, чтобы пользователь его нашёл, без `WRITE_EXTERNAL_STORAGE`?
 
 Начиная с Android 10 и 11 приложения не могут писать по произвольным путям в общем хранилище; им доступны приватные директории, коллекции MediaStore и системный пикер файлов. Создание файла через MediaStore или пикер не требует разрешения на хранилище.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64605)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-is-scoped-storage/)
 
 ### 19. JSON-файл, который пишет приложение, после падения иногда оказывается обрезанным. Почему и как безопасно писать файлы?
 
@@ -204,7 +204,7 @@ class CartRepository(private val dao: CartDao) {
 
 UI наблюдает только Room: сеть пишет ответы в Room, а `Flow` из Room доставляет их на экран, поэтому данные видны сразу, работают офлайн и приходят одним путём.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-4605)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/how-do-you-build-an-offline-cache-with-room-and-retrofit-where-the-database/)
 
 ### 21. Пользователь выходит из аккаунта. Что нужно очистить помимо токена и в каком порядке?
 
@@ -216,13 +216,13 @@ UI наблюдает только Room: сеть пишет ответы в Roo
 
 В режиме WAL SQLite дописывает изменения в отдельный файл `-wal`, а не переписывает страницы базы на месте, поэтому читатели видят последнее закоммиченное состояние, пока писатель пишет. Room включает WAL по умолчанию, и чтение с записью из разных потоков не блокируют друг друга.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64616)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/what-is-write-ahead-logging-wal-in-sqlite/)
 
 ### 23. Как работают индексы в SQLite и как исправить запрос Room, который замедлился по мере роста таблицы?
 
 Индекс представляет собой отдельное B-дерево, отсортированное по индексируемым колонкам, поэтому SQLite находит нужные строки за логарифмическое время, а не читает всю таблицу. Запрос, который замедлился с ростом данных, почти всегда делает полный проход по таблице, и `EXPLAIN QUERY PLAN` это показывает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/#q-64603)
+[Полный ответ →](https://irbisa.com/ru/topic/android-persistence/how-do-indexes-work-in-sqlite/)
 
 ### 24. Почему данные приложения возвращаются после переустановки и почему восстановленное приложение может падать при расшифровке своих же данных?
 

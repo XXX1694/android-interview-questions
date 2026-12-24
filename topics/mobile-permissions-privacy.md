@@ -47,7 +47,7 @@ class ScanFragment : Fragment(R.layout.fragment_scan) {
 
 Not from that call alone: it returns `true` only after a denial the user can still reverse, and `false` both before the first request and after a permanent denial. Record the result of your own request: a denial with `false` rationale means blocked, send to Settings.
 
-[Full answer →](https://irbisa.com/topic/mobile-permissions-privacy/#q-69603)
+[Full answer →](https://irbisa.com/topic/mobile-permissions-privacy/shouldshowrequestpermissionrationale-returns-false-both-on-a-fresh-install/)
 
 ### 6. Which features can you ship without requesting a dangerous permission at all, by letting a system component do the work?
 
@@ -119,7 +119,7 @@ A green dot appears whenever your app uses the camera or microphone, and the use
 
 Library manifests are merged into yours, so any dependency can add a `<uses-permission>` nobody on the team wrote. The merged manifest shows the permission, and the manifest merger report names the library it came from.
 
-[Full answer →](https://irbisa.com/topic/mobile-permissions-privacy/#q-69613)
+[Full answer →](https://irbisa.com/topic/mobile-permissions-privacy/a-minor-sdk-update-adds-read-phone-state-to-your-release-manifest/)
 
 ### 13. What does the Play Data safety form require, and how does a third-party SDK change your answers?
 

@@ -14,13 +14,13 @@ A **branch** stores nothing but the hash of one commit, so creating it copies no
 
 `origin/main` is a **remote-tracking branch**: your clone's record of where `main` was on the server at the last fetch. `git fetch` moves only that record, while `git pull` and Update Project fetch and then merge or rebase the new commits into your local branch.
 
-[Full answer →](https://irbisa.com/topic/android-git-workflow/#q-76002)
+[Full answer →](https://irbisa.com/topic/android-git-workflow/what-is-origin-main-and-how-do-git-fetch-and-git-pull-or-android-studios-update/)
 
 ### 3. What is the difference between `git merge` and `git rebase` when you bring `main` into your `feature/compose-cart` branch, and when does a rebase do harm?
 
 **Merge** joins the two histories with one merge commit and changes none of your commits, while rebase replays your commits on top of the new `main` as fresh commits with new hashes: a straight history, but a rewritten one.
 
-[Full answer →](https://irbisa.com/topic/android-git-workflow/#q-76003)
+[Full answer →](https://irbisa.com/topic/android-git-workflow/what-is-the-difference-between-git-merge-and-git-rebase-when-you-bring-main/)
 
 ### 4. Two branches added entries to `res/values/strings.xml` and `AndroidManifest.xml`, and both files conflict. How do you resolve them in Android Studio?
 

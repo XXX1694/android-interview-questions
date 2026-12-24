@@ -8,7 +8,7 @@ NotificationCompat, channels, POST_NOTIFICATIONS, FCM, data vs notification mess
 
 A channel is a category every notification must belong to on Android 8+; posting to a channel that was never created is silently dropped, and its importance, sound and vibration freeze at creation because from then on they belong to the user.
 
-[Full answer →](https://irbisa.com/topic/android-notifications/#q-68101)
+[Full answer →](https://irbisa.com/topic/android-notifications/what-is-a-notification-channel/)
 
 ### 2. What is the minimum a `NotificationCompat.Builder` needs to post a working notification?
 
@@ -20,7 +20,7 @@ A channel id and a small icon are the hard minimum; a title, text and a content 
 
 `BigTextStyle`, `BigPictureStyle` and `InboxStyle` only change the expanded view and keep the collapsed row from `setContentTitle` and `setContentText`; `MessagingStyle` and `CallStyle` also replace the collapsed layout.
 
-[Full answer →](https://irbisa.com/topic/android-notifications/#q-68117)
+[Full answer →](https://irbisa.com/topic/android-notifications/which-notification-styles-does-notificationcompat-offer/)
 
 ### 4. How do you update or remove a notification that is already posted?
 
@@ -90,7 +90,7 @@ Every chat gets the same `PendingIntent`: its identity is the request code plus 
 
 Give every notification the same `setGroup` key, post one extra summary with `setGroupSummary(true)`, and set `setGroupAlertBehavior(GROUP_ALERT_SUMMARY)` on all of them so only the summary alerts.
 
-[Full answer →](https://irbisa.com/topic/android-notifications/#q-68108)
+[Full answer →](https://irbisa.com/topic/android-notifications/how-do-you-group-notifications-under-a-summary-so-that-ten-results-produce-one/)
 
 ### 10. This download updates a progress notification on every chunk. What does the user hear, and why does the bar stay full while the "Done" text never appears?
 
@@ -148,13 +148,13 @@ The `PendingIntent` is immutable, so the system cannot write the typed text into
 
 A message with a `notification` block is drawn by the FCM SDK itself while your app is in the background, so `onMessageReceived` is skipped; a data-only message always reaches `onMessageReceived`, and you build the notification yourself.
 
-[Full answer →](https://irbisa.com/topic/android-notifications/#q-68110)
+[Full answer →](https://irbisa.com/topic/android-notifications/what-is-the-difference-between-fcm-notification-messages-and-data-messages/)
 
 ### 14. How do you manage FCM registration tokens over their lifetime, on the client and on the server?
 
 A token identifies one app install, not a user or a device, and it can change at any time, so the client re-uploads it whenever it differs from the last uploaded value and the server deletes tokens FCM reports as `UNREGISTERED`.
 
-[Full answer →](https://irbisa.com/topic/android-notifications/#q-68111)
+[Full answer →](https://irbisa.com/topic/android-notifications/how-do-you-manage-fcm-registration-tokens-over-their-lifetime-on-the-client/)
 
 ### 15. How do you keep a one-time code off the lock screen, and what do the user and the admin control instead of you?
 

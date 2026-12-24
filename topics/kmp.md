@@ -8,13 +8,13 @@ expect/actual, source sets, sharing logic, ktor, SQLDelight, iOS interop. Senior
 
 KMP compiles the same Kotlin code for several targets (JVM bytecode for Android, a native binary through LLVM for iOS), so business logic is written once while each platform keeps its own UI.
 
-[Full answer →](https://irbisa.com/topic/kmp/#q-4901)
+[Full answer →](https://irbisa.com/topic/kmp/what-is-kotlin-multiplatform-and-what-do-you-share-between-android-and-ios/)
 
 ### 2. What are `expect` and `actual` declarations in KMP, and when is an interface the better choice?
 
 `expect` declares an API in `commonMain` without a body, and each platform source set supplies the `actual` implementation; the build fails if any target is missing one.
 
-[Full answer →](https://irbisa.com/topic/kmp/#q-4902)
+[Full answer →](https://irbisa.com/topic/kmp/what-are-expect-and-actual-declarations-in-kmp/)
 
 ### 3. How are KMP source sets organised (`commonMain`, `iosMain`, `appleMain`), and how do Gradle targets map to them?
 
@@ -50,7 +50,7 @@ The `actual` sits in the leaf source set `iosArm64Main`, so only the device targ
 
 The usual stack is Ktor Client with kotlinx.serialization, SQLDelight or Room for storage, Koin for DI, plus coroutines and `kotlinx-datetime`; a library is usable from `commonMain` only if it publishes artifacts for every target you build.
 
-[Full answer →](https://irbisa.com/topic/kmp/#q-4904)
+[Full answer →](https://irbisa.com/topic/kmp/which-libraries-make-up-a-typical-kmp-shared-module/)
 
 ### 6. How do you test a shared KMP module, and why can't you use MockK in `commonTest`?
 

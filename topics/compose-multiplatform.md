@@ -8,7 +8,7 @@ Compose for iOS/desktop/web, resources, navigation, platform UI bridging. Senior
 
 Compose Multiplatform (CMP) is JetBrains' build of Jetpack Compose for non-Android targets: iOS, desktop on the JVM, and web on Wasm. The composable APIs you already know (`Column`, `Row`, `Modifier`, Material 3) are the same ones.
 
-[Full answer →](https://irbisa.com/topic/compose-multiplatform/#q-5001)
+[Full answer →](https://irbisa.com/topic/compose-multiplatform/what-is-compose-multiplatform-and-how-does-it-relate-to-jetpack-compose/)
 
 ### 2. Jetpack Compose is described as an Android UI toolkit, so how can the same source render on iOS at all, and what are the layers?
 
@@ -53,7 +53,7 @@ Three things are Android-only: the `R` class with the `androidx.compose.ui.res` 
 
 Two mechanisms, and the choice is about how fixed your target list is: `expect`/`actual` on a composable function, or a composable slot the platform entry point fills in.
 
-[Full answer →](https://irbisa.com/topic/compose-multiplatform/#q-65008)
+[Full answer →](https://irbisa.com/topic/compose-multiplatform/a-shared-screen-needs-a-real-webview-on-android-and-ios-and-a-link-on-desktop/)
 
 ### 7. How do you embed a real native view (MapKit, AVPlayer, a WebView) inside a Compose Multiplatform screen?
 
@@ -120,13 +120,13 @@ Compose Multiplatform maps every platform's safe-area and keyboard information o
 
 Describe drawn content and merge what reads as one thing: `semantics { contentDescription = ... }` on the `Canvas`, `semantics(mergeDescendants = true)` on the card. Compose exports only its semantics tree to VoiceOver and TalkBack, so what is missing there does not exist for the reader.
 
-[Full answer →](https://irbisa.com/topic/compose-multiplatform/#q-65007)
+[Full answer →](https://irbisa.com/topic/compose-multiplatform/voiceover-reads-your-shared-screen-as-a-pile-of-unlabelled-fragments-and-skips/)
 
 ### 13. How do you set up a fast edit loop for shared Compose UI: previews in `commonMain`, hot reload, and where Xcode still fits?
 
 Preview stateless composables from `commonMain`, iterate on the desktop target with Compose Hot Reload, and open Xcode to verify iOS behaviour rather than to design layouts. Layout code is identical on every target, so edit on the fastest one.
 
-[Full answer →](https://irbisa.com/topic/compose-multiplatform/#q-65009)
+[Full answer →](https://irbisa.com/topic/compose-multiplatform/how-do-you-set-up-a-fast-edit-loop-for-shared-compose-ui/)
 
 ### 14. Which Gradle plugins does a Compose Multiplatform module apply, and why can a Kotlin version bump break the build?
 

@@ -8,19 +8,19 @@ WorkManager, foreground services, service types, AlarmManager, Doze, background 
 
 A `Service` is an app component for work without a UI. It runs on the main thread and creates no thread of its own. A started service runs until it is stopped, a bound one lives while clients are bound, and a foreground service is a started one with a visible notification.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67717)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-is-a-service-how-do-started-bound-and-foreground-services-differ/)
 
 ### 2. What is WorkManager, what does it guarantee, and what does it not promise?
 
 WorkManager is the Jetpack API for deferrable work that must finish: it persists each request, runs it again after process death and reboot, and handles constraints and retries. It guarantees that the work eventually runs, never when.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67701)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-is-workmanager-what-does-it-guarantee/)
 
 ### 3. What is the difference between `OneTimeWorkRequest` and `PeriodicWorkRequest`, and why can periodic work not run every five minutes?
 
 `OneTimeWorkRequest` runs once and ends in a final state; `PeriodicWorkRequest` repeats until it is cancelled. The period cannot go below 15 minutes (the floor of the platform job scheduler), and a shorter value is raised to 15 with only a log warning.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67702)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-is-the-difference-between-onetimeworkrequest-and-periodicworkrequest/)
 
 ### 4. How do you pass input to a Worker and get a result back, and why can you not pass a 2 MB image through `Data`?
 
@@ -32,7 +32,7 @@ Input goes in with `setInputData(workDataOf(...))` and the result comes back wit
 
 Ask two things: must the work survive the user leaving the app, and must it run at an exact moment or while the user watches? Screen-bound work is a coroutine, deferrable work that must finish is WorkManager, ongoing visible work is a foreground service, and an exact time is `AlarmManager`.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67718)
+[Full answer →](https://irbisa.com/topic/android-background-work/how-do-you-choose-between-a-coroutine-workmanager-a-foreground-service/)
 
 ### 6. This `Service` runs the nightly sync and the Activity binds to it to read progress. What is wrong with it, and what should run the sync?
 
@@ -61,7 +61,7 @@ Almost every line: `syncBlocking` runs on the main thread, `startService()` whil
 
 Every request is a row in WorkManager's own Room database, and schedulers hand it to the platform `JobScheduler` or run it in-process while the app is alive. On each start and after boot WorkManager reconciles its database with the system, so a restart loses nothing.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67719)
+[Full answer →](https://irbisa.com/topic/android-background-work/how-does-workmanager-work-under-the-hood/)
 
 ### 8. This `Worker` keeps copying files long after WorkManager stopped it. Why, and how do `Worker`, `CoroutineWorker` and `ListenableWorker` handle a stop?
 
@@ -105,7 +105,7 @@ class UploadWorker(ctx: Context, params: WorkerParameters) : Worker(ctx, params)
 
 Constraints are conditions (network type, charging, battery or storage not low) that must hold before the work starts and are watched for the whole run. If one is lost mid-run, WorkManager stops the Worker, returns the work to ENQUEUED and later restarts it from the beginning.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67704)
+[Full answer →](https://irbisa.com/topic/android-background-work/how-do-workmanager-constraints-work/)
 
 ### 11. This code runs in `Application.onCreate`. Why do users get duplicate syncs, and why does the new two-hour interval never take effect?
 
@@ -141,25 +141,25 @@ Returning `Result.retry()` reschedules the work after a backoff delay, and there
 
 Inside the Worker call `setProgress(workDataOf(...))` and observe `WorkInfo.progress` through a Flow keyed by a unique work name. Work longer than about ten minutes, or that the user should see, calls `setForeground()` to run in a foreground service with a notification.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67709)
+[Full answer →](https://irbisa.com/topic/android-background-work/how-do-you-show-progress-from-a-long-running-worker/)
 
 ### 15. What does `setExpedited` give you, and what does `OutOfQuotaPolicy` decide?
 
 `setExpedited` asks the system to start a one-time request as soon as possible, paid from a limited per-app quota. `OutOfQuotaPolicy` decides what happens when that quota is empty: run it as ordinary work or drop it.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67710)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-does-setexpedited-give-you/)
 
 ### 16. What changed for foreground services in Android 12, 14 and 15, and what does a foreground service type require?
 
 Android 12 stopped apps from starting a foreground service from the background, apart from exempt cases. Android 14 made a declared type mandatory, with a matching permission and the same type in `startForeground`. Android 15 added daily time limits for `dataSync` and `mediaProcessing`.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67711)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-changed-for-foreground-services-in-android-12-14-and-15/)
 
 ### 17. What are Doze mode and App Standby buckets, and which background limits has Android added since 8.0?
 
 Doze defers jobs, alarms and network access on an idle, unplugged device into short maintenance windows; App Standby buckets ration jobs and alarms per app by how recently the user used it.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67720)
+[Full answer →](https://irbisa.com/topic/android-background-work/what-are-doze-mode-and-app-standby-buckets/)
 
 ### 18. Find the bug: run tracking works on office Wi-Fi, but on a weak mobile network the app crashes a few seconds after the user taps Start.
 
@@ -189,7 +189,7 @@ class RunTrackingService : Service() {
 
 Schedule an exact alarm with `setAlarmClock`, hold the exact-alarm permission, and rebuild every alarm from your own database in a boot receiver: `AlarmManager` forgets all alarms on reboot and app update.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67713)
+[Full answer →](https://irbisa.com/topic/android-background-work/how-do-you-build-an-alarm-clock-that-still-rings-at-6-00-after-the-phone-spent/)
 
 ### 20. Your nightly sync runs reliably on a Pixel but never on many Xiaomi and Samsung phones. Why, and what can you honestly do about it?
 
@@ -201,7 +201,7 @@ On top of Doze and App Standby, many vendors ship their own battery managers tha
 
 Treat the push as a wake-up signal, not as the work: `onMessageReceived` enqueues a unique WorkManager job and returns, and only messages that really cannot wait are sent with high priority.
 
-[Full answer →](https://irbisa.com/topic/android-background-work/#q-67715)
+[Full answer →](https://irbisa.com/topic/android-background-work/the-client-must-pull-new-data-as-soon-as-the-server-changes-it/)
 
 ### 22. One user says the sync worker never runs and you cannot reproduce it. How do you find out what the scheduler actually did with the job?
 

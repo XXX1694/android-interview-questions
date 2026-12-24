@@ -14,13 +14,13 @@
 
 `origin/main` представляет собой **remote-tracking ветку**: запись вашего клона о том, где был `main` на сервере при последнем fetch. `git fetch` двигает только эту запись, а `git pull` и Update Project после скачивания ещё и мержат или ребейзят новые коммиты в вашу локальную ветку.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-git-workflow/#q-76002)
+[Полный ответ →](https://irbisa.com/ru/topic/android-git-workflow/what-is-origin-main-and-how-do-git-fetch-and-git-pull-or-android-studios-update/)
 
 ### 3. Чем отличаются `git merge` и `git rebase`, когда вы забираете `main` в свою ветку `feature/compose-cart`, и когда rebase вредит?
 
 **Merge** соединяет две истории одним merge-коммитом и не меняет ни одного вашего коммита, а rebase переигрывает ваши коммиты поверх нового `main` как свежие коммиты с новыми хешами: история прямая, но переписанная.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-git-workflow/#q-76003)
+[Полный ответ →](https://irbisa.com/ru/topic/android-git-workflow/what-is-the-difference-between-git-merge-and-git-rebase-when-you-bring-main/)
 
 ### 4. Две ветки добавили записи в `res/values/strings.xml` и `AndroidManifest.xml`, и оба файла конфликтуют. Как разрешить это в Android Studio?
 

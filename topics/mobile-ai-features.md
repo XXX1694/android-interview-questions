@@ -108,7 +108,7 @@ The model never executes anything: it returns a tool name with JSON arguments, y
 
 A vendor key inside the APK is public: anyone can extract it. But a proxy that only hides the key and forwards whatever body the client sends is still an open inference endpoint billed to you, so the server must own the prompt, the model and each user's budget.
 
-[Full answer →](https://irbisa.com/topic/mobile-ai-features/#q-69702)
+[Full answer →](https://irbisa.com/topic/mobile-ai-features/why-must-llm-calls-go-through-your-backend-instead-of-the-app-holding/)
 
 ### 12. Your assistant summarises emails and can call tools. How do you defend it against prompt injection?
 
@@ -152,7 +152,7 @@ Store the conversation as durable turns with ids and treat the ViewModel as a pr
 
 Weights are content, not code: they arrive through the platform's asset-delivery channel, they version with the code that reads them, and they are a cache the system may reclaim, so the feature must keep working while they are missing.
 
-[Full answer →](https://irbisa.com/topic/mobile-ai-features/#q-69708)
+[Full answer →](https://irbisa.com/topic/mobile-ai-features/the-on-device-model-weighs-1-2-gb-and-your-app-download-cannot/)
 
 ### 17. The model answers differently on every run. How do you test an AI feature before release and know it still works after?
 

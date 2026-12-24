@@ -8,7 +8,7 @@
 
 ANR (Application Not Responding) система фиксирует, когда главный поток заблокирован слишком долго: около 5 секунд для необработанного input-события, около 10 секунд для `BroadcastReceiver` на переднем плане.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4801)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-is-an-anr-what-triggers-one/)
 
 ### 2. Этот обработчик клика вызывает ANR на медленной сети, хотя `loadUser()` переключается на `Dispatchers.IO`. Почему?
 
@@ -36,13 +36,13 @@ class ProfileActivity : ComponentActivity() {
 
 Отладочный инструмент `StrictMode` вы включаете в `Application.onCreate`: его политика потока сообщает об обращениях к диску и сети на главном потоке, а политика VM сообщает о незакрытых ресурсах, утёкших Activity и похожих ошибках.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64808)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-is-strictmode-and-how-does-it-catch-a-disk-read-on-the-main-thread/)
 
 ### 4. Какие частые причины утечек памяти на Android, и как их найти и исправить?
 
 За утечкой на Android почти всегда стоит что-то долгоживущее (синглтон, статическое поле, работающий колбэк), что всё ещё ссылается на уничтоженные `Activity`, `Fragment` или `View`, поэтому весь экран никогда не может быть собран сборщиком мусора.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4802)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-are-the-common-causes-of-memory-leaks-on-android/)
 
 ### 5. LeakCanary сообщает, что `ProfileActivity` удерживается после каждого поворота экрана. Что в этом коде её держит?
 
@@ -72,13 +72,13 @@ class ProfileActivity : ComponentActivity() {
 
 Он держит каждую уничтоженную `Activity`, `Fragment`, `ViewModel` и `Service` через `WeakReference`, после короткой паузы запускает GC, и если ссылка всё ещё не очищена, снимает heap dump и ищет кратчайший путь сильных ссылок до объекта.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64818)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/how-does-leakcanary-detect-a-leak-under-the-hood/)
 
 ### 7. Как работает сборка мусора на Android, и что такое strong, soft, weak и phantom ссылки?
 
 ART освобождает объекты, до которых больше нельзя дойти от GC roots (стеки потоков, статические поля, JNI-ссылки); тип каждой ссылки решает, держит ли она объект живым.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64817)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/how-does-garbage-collection-work-on-android/)
 
 ### 8. Этот кастомный график дёргается во время анимации, LeakCanary молчит, а график памяти похож на пилу. Что не так?
 
@@ -107,13 +107,13 @@ class Sparkline(context: Context) : View(context) {
 
 `SparseArray` и `ArrayMap` хранят ключи и значения в плоских массивах и ищут ключ бинарным поиском, поэтому не упаковывают ключи и не создают объект-узел на каждую запись; они занимают меньше памяти и меньше аллоцируют, но поиск занимает O(log n), так что выигрывают на небольших коллекциях (от сотен до нескольких тысяч записей) и проигрывают на больших.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64822)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/why-does-android-offer-sparsearray-and-arraymap/)
 
 ### 10. Почему большие bitmap вызывают `OutOfMemoryError`, и чем OOM отличается от утечки памяти?
 
 Декодированный bitmap стоит ширина × высота × байты на пиксель, независимо от размера файла: фото 4000×3000 весит 2 МБ в JPEG, но 48 МБ в `ARGB_8888`. Несколько декодирований в полном размере исчерпывают память, даже когда ничего не утекает.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64802)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/why-do-large-bitmaps-cause-outofmemoryerror/)
 
 ### 11. Что такое `onTrimMemory()` и `onLowMemory()`, и как приложению реагировать на нехватку памяти?
 
@@ -125,37 +125,37 @@ class Sparkline(context: Context) : View(context) {
 
 Под jank понимают кадр, который не уложился в дедлайн дисплея (16,7 мс при 60 Гц, 8,3 мс при 120 Гц), поэтому экран снова показывает предыдущий кадр, и пользователь видит рывок.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4803)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-is-jank-how-do-you-measure-dropped-frames/)
 
 ### 13. Что такое overdraw, как его заметить и что убрать, чтобы его уменьшить?
 
 Overdraw возникает, когда GPU за один кадр закрашивает один и тот же пиксель несколько раз (фон окна, под ним фон экрана, под ним карточка), и на дешёвом телефоне это потраченное впустую заполнение съедает бюджет кадра.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64809)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-is-overdraw-how-do-you-spot-it/)
 
 ### 14. Что такое холодный, тёплый и горячий старт, и как измерить и ускорить холодный старт?
 
 Холодный старт создаёт процесс, `Application` и первую `Activity` с нуля; тёплый переиспользует живой процесс, но пересоздаёт Activity; горячий только выводит существующую Activity на передний план. Холодный старт самый медленный, и оптимизировать нужно именно его.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4806)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-are-cold-warm-and-hot-starts/)
 
 ### 15. Что такое Baseline Profiles, как они ускоряют запуск и как доказать выигрыш?
 
 Baseline Profile представляет собой список классов и методов, поставляемый внутри приложения, который ART компилирует заранее при установке, чтобы запуск и первые прокрутки шли на скомпилированном коде, а не интерпретировались и JIT-компилировались на лету.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4805)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-are-baseline-profiles-how-do-they-speed-up-startup/)
 
 ### 16. Что R8 делает с release-сборкой, что такое keep-правила и что ломается, когда они неверны?
 
 R8 за один проход сжимает, оптимизирует и обфусцирует ваш код (а с `isShrinkResources` также и ресурсы) при сборке релиза. Keep-правила говорят ему, какие классы и члены должны сохраниться без изменений, потому что что-то ищет их по имени в рантайме.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-4804)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/what-does-r8-do-to-a-release-build-what-are-keep-rules/)
 
 ### 17. Как уменьшить размер загрузки приложения и откуда обычно берётся вес?
 
 Публикуйте Android App Bundle, включите R8 со сжатием ресурсов и найдите самые тяжёлые части в APK Analyzer: обычно это нативные библиотеки, картинки или одна раздутая зависимость.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64803)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/how-do-you-reduce-your-apps-download-size/)
 
 ### 18. Пользователи жалуются, что приложение сажает батарею. Как найти, что оно делает в фоне, и исправить это?
 
@@ -167,7 +167,7 @@ R8 за один проход сжимает, оптимизирует и обф
 
 Они измеряют три масштаба: одну функцию, один пользовательский сценарий и сессию одного реального пользователя. Лабораторные цифры имеют смысл только на сборке, похожей на релиз, на реальном устройстве и при сравнении по многим прогонам.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-performance/#q-64804)
+[Полный ответ →](https://irbisa.com/ru/topic/android-performance/microbenchmark-macrobenchmark-and-jankstats/)
 
 ### 20. Главный поток укладывается со своей работой над кадром в 5 мс, а пользователи всё равно видят рывки на 120 Гц. Что ещё входит в бюджет кадра?
 

@@ -8,31 +8,31 @@ Keychain/Keystore, секурное хранилище, certificate pinning, jai
 
 Я использую OWASP Mobile Top 10 (2024) как чек-лист защит: никаких встроенных секретов и открытого хранения, авторизация на сервере, TLS без доверия всем, проверенные диплинки и неэкспортируемые компоненты, проверенные SDK, а R8 лишь повышает цену атаки.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-5201)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/which-owasp-mobile-top-10-risks-do-you-actually-check-for-in-an-android-app/)
 
 ### 2. Чем отличаются хеширование, шифрование и кодирование, и где на Android живёт ключ шифрования?
 
 Кодирование меняет формат, и обратить его может кто угодно; шифрование скрывает данные от всех, у кого нет ключа; хеширование даёт односторонний отпечаток, который обратить нельзя вообще. На Android ключ шифрования живёт в `AndroidKeyStore`, а не в коде.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-65215)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/what-is-the-difference-between-hashing-encryption-and-encoding/)
 
 ### 3. Как не пустить API-ключ в git и в APK и когда одного сокрытия недостаточно?
 
 Из git его убирают, читая значение из `local.properties` или из секрета CI во время сборки. Но всё, что скомпилировано в APK, всё равно публично, поэтому ключ с реальными полномочиями остаётся на вашем сервере, а приложение ходит в ваш бэкенд.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-65206)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/how-do-you-keep-an-api-key-out-of-git-and-out-of-the-apk/)
 
 ### 4. Оказалось, что релизная сборка ходит на staging-сервер по обычному http. Что на каждой платформе должно было это остановить и кто это отключил?
 
 Обе платформы по умолчанию блокируют cleartext HTTP, так что релиз, который его отправляет, несёт исключение, которое кто-то закоммитил: network security config на Android или исключение ATS в `Info.plist`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-65207)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/a-release-build-turns-out-to-be-talking-to-the-staging-server-over-plain-http/)
 
 ### 5. Как приложение решает, что сертификат сервера подлинный, и как сделать пиннинг на Android?
 
 TLS-стек проверяет, что цепочка подписана доверенным корневым CA, срок действия не истёк и имя хоста совпадает с сертификатом. Пиннинг сужает проверку: принимается только сертификат с публичным ключом, который вы зашили в приложение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-5202)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/how-does-the-app-decide-a-server-certificate-is-genuine/)
 
 ### 6. Коллега добавил этот код, чтобы приложение работало со staging-сервером с самоподписанным сертификатом. Что он делает с релизной сборкой?
 
@@ -169,7 +169,7 @@ Passkey представляет собой пару ключей, привяз�
 
 Генерируйте ключ внутри защищённого железа и никогда не держите его сами: Android Keystore и iOS Secure Enclave позволяют приложению только попросить ключ подписать или расшифровать, а аттестация ключа даёт серверу проверить, что это действительно так.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-5204)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/where-does-a-private-key-actually-live-on-android-and-ios/)
 
 ### 18. Ваше приложение разблокируется, когда биометрический API возвращает true. Что с этим не так и как выглядит правильный флоу?
 
@@ -187,7 +187,7 @@ R8 переименовывает ваши классы и члены и выр�
 
 Шифрование хранилища (file-based на Android, Data Protection на iOS) защищает выключенный телефон или телефон до первой разблокировки. Дальше ваши файлы читает всё, что работает от имени приложения, поэтому шифрование в приложении полезно, только если у его ключа есть свойство, которого нет у системного.
 
-[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/#q-65203)
+[Полный ответ →](https://irbisa.com/ru/topic/mobile-security/the-device-storage-is-already-encrypted-by-the-os/)
 
 ### 21. Ваш WebView отдаёт объект `@JavascriptInterface`, чтобы страница могла получить токен авторизации. Что с этим не так и что пришло на замену?
 

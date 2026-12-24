@@ -8,43 +8,43 @@ Threads and the Java memory model, volatile and synchronized, locks, executors, 
 
 A process is a running program with its own memory; threads run inside a process, share its heap and each have their own stack. A JVM thread is always in one of six states: `NEW`, `RUNNABLE`, `BLOCKED`, `WAITING`, `TIMED_WAITING` or `TERMINATED`.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74301)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/what-is-the-difference-between-a-process-and-a-thread/)
 
 ### 2. Where do local variables, primitives and objects live in the JVM, stack or heap, and which of them can two threads share?
 
 Each thread has its own stack of call frames holding locals, parameters and references; every object lives on the one heap all threads share. A local `Int` belongs to its thread alone, while any object two threads can reach is shared and needs synchronization.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74302)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/where-do-local-variables-primitives-and-objects-live-in-the-jvm-stack-or-heap/)
 
 ### 3. Before coroutines, how did Android apps move work off the main thread (`Thread`, `HandlerThread`, `Executor`, `AsyncTask`), and why was `AsyncTask` deprecated?
 
 With a raw `Thread`, a `HandlerThread` that has its own `Looper`, an `ExecutorService` plus a main-thread `Handler`, or `AsyncTask`, which bundled that pair. `AsyncTask` was deprecated in API 30: it leaked Activities, lost results on rotation and behaved differently across Android versions.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74303)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/before-coroutines-how-did-android-apps-move-work-off-the-main-thread-thread/)
 
 ### 4. `ArrayList` vs `LinkedList`: what do `get`, `add` and `remove` cost in each, and why is `ArrayList` almost always the faster choice?
 
 `ArrayList` is a resizable array: `get(i)` is O(1), appending is amortised O(1), inserting or removing in the middle is O(n). `LinkedList` is a chain of nodes: O(1) at both ends, O(n) to reach an index. `ArrayList` still wins in practice: one compact array suits the CPU cache.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74304)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/arraylist-vs-linkedlist-what-do-get-add-and-remove-cost-in-each/)
 
 ### 5. `HashMap`, `LinkedHashMap` or `TreeMap` (and their sets): what order and lookup cost does each give, and which one does `mutableMapOf()` return?
 
 `HashMap` gives O(1) average lookups in no defined order, `LinkedHashMap` also keeps insertion order, and `TreeMap` keeps keys sorted at O(log n) per operation. The sets mirror them. Kotlin's `mapOf`, `mutableMapOf`, `setOf` and `mutableSetOf` return the linked versions.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74305)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/hashmap-linkedhashmap-or-treemap-and-their-sets/)
 
 ### 6. How does `HashMap` work internally: buckets, `hashCode` and `equals`, collisions, load factor, resizing and treeification?
 
 `HashMap` keeps an array of buckets: the key's `hashCode` picks a bucket and `equals` finds the entry inside it. Keys that share a bucket form a linked list, which turns into a red-black tree past 8 entries, and the array doubles once the map is 75% full.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74306)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/how-does-hashmap-work-internally/)
 
 ### 7. What is happens-before in the Java Memory Model, and what do `synchronized`, `@Volatile` and `AtomicInteger` each guarantee?
 
 Happens-before is the Java Memory Model's rule for when one thread must see another's writes; without that edge the JIT and CPU may cache or reorder them. `synchronized` gives exclusion plus visibility, `@Volatile` visibility for one field, `AtomicInteger` atomic read-modify-write.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74307)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/what-is-happens-before-in-the-java-memory-model/)
 
 ### 8. Find the bug: `stop()` sets `running = false`, but sometimes the worker thread never leaves its loop.
 
@@ -76,7 +76,7 @@ class Worker {
 
 You ask it to stop and it stops itself: `interrupt()` only sets a flag on the target thread. Blocking calls such as `sleep`, `wait`, `join` and `BlockingQueue.take` react by throwing `InterruptedException`; code that never blocks has to check `isInterrupted` on its own.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74309)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/how-do-you-stop-a-thread-correctly-what-does-interrupt-actually-do/)
 
 ### 10. `synchronized` vs `ReentrantLock` vs `ReentrantReadWriteLock`: what does an explicit lock add, and what does reentrant mean?
 
@@ -110,13 +110,13 @@ Thread 1 holds `a` and waits for `b`, thread 2 holds `b` and waits for `a`: a cy
 
 Use a `BlockingQueue`: `put` blocks while the queue is full, `take` blocks while it is empty, and the library does the locking. `wait`/`notify` is the primitive underneath, and `wait()` must sit in a `while` loop because a thread can wake up while its condition is still false.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74312)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/how-do-you-hand-work-from-producer-threads-to-a-consumer-thread/)
 
 ### 13. How does a thread pool work, how do `newFixedThreadPool`, `newCachedThreadPool` and `newSingleThreadExecutor` differ, and what happens when tasks pile up?
 
 A pool keeps threads alive and feeds them tasks from a queue, so you pay for creating a thread once. The three factories are one `ThreadPoolExecutor` with different settings: n threads and an unbounded queue, unlimited threads and no queue, or one thread and an unbounded queue.
 
-[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/#q-74313)
+[Full answer →](https://irbisa.com/topic/jvm-concurrency-collections/how-does-a-thread-pool-work-how-do-newfixedthreadpool-newcachedthreadpool/)
 
 ### 14. `ConcurrentHashMap`, `Collections.synchronizedMap` and `CopyOnWriteArrayList`: how does each make access thread-safe, and what does each cost?
 

@@ -8,49 +8,49 @@ MVVM, Clean Architecture, Repository, ViewModel, UseCase, UDF. Middle · 23 ques
 
 A Repository is the one class the rest of the app asks for a given kind of data: it hides whether the data came from the network, Room, DataStore or memory, and it returns domain models.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-4402)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-is-the-repository-pattern/)
 
 ### 2. What is unidirectional data flow (UDF) in an Android screen?
 
 State flows down from the ViewModel to the UI, and events flow up from the UI to the ViewModel; the UI never changes state itself, it only asks the ViewModel to.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-4403)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-is-unidirectional-data-flow-udf-in-an-android-screen/)
 
 ### 3. Which classic design patterns can you point to inside the Android SDK and popular libraries?
 
 The SDK-internal patterns worth naming are Proxy, Chain of Responsibility, Composite, Decorator and Facade, each tied to a class you have used: `retrofit.create`, OkHttp interceptors, `ViewGroup`, `ContextWrapper`, `Glide.with(...)`.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64420)
+[Full answer →](https://irbisa.com/topic/android-architecture/which-classic-design-patterns-can-you-point-to-inside-the-android-sdk/)
 
 ### 4. What is Android Jetpack, and what are the Architecture Components inside it?
 
 Android Jetpack is Google's suite of AndroidX libraries (`androidx.*`) that ship inside your app, not the OS, so they behave the same on every supported Android version. Its Architecture Components (Lifecycle, ViewModel, LiveData, Room) are the core for structuring an app.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64425)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-is-android-jetpack/)
 
 ### 5. What are lifecycle-aware components, and how do you find out that the whole app went to the background?
 
 A lifecycle-aware component observes a `LifecycleOwner` and starts or stops itself, so the Activity no longer has to call it from `onStart` and `onStop`; for the app as a whole you observe `ProcessLifecycleOwner`.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64418)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-are-lifecycle-aware-components/)
 
 ### 6. MVC, MVP, MVVM and MVI on Android: what actually differs, and which one does a Compose app end up with?
 
 They differ in how the UI learns that something changed: MVC and MVP push changes into the view through method calls, MVVM exposes observable state, and MVI narrows that to one immutable state object changed only through declared actions.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64401)
+[Full answer →](https://irbisa.com/topic/android-architecture/mvc-mvp-mvvm-and-mvi-on-android/)
 
 ### 7. What is Clean Architecture on Android: which layers does it have, what is the dependency rule, and where do UseCases live?
 
 Code is split into presentation, domain and data layers, and dependencies point only inward: the UI depends on the domain, the data layer implements interfaces the domain declares, and the domain imports nothing from Android, Retrofit or Room.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-4401)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-is-clean-architecture-on-android/)
 
 ### 8. How does a `ViewModel` survive rotation, when does it not survive, and how do constructor parameters get into it?
 
 On a configuration change the Activity is recreated but its `ViewModelStore` is handed to the new instance, so the same ViewModel comes back; it is cleared only when the owner finishes for good, and nothing in it survives process death.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64416)
+[Full answer →](https://irbisa.com/topic/android-architecture/how-does-a-viewmodel-survive-rotation-when-does-it-not-survive/)
 
 ### 9. What is wrong with this ViewModel, and why must a ViewModel never hold an `Activity`, `View` or `Context`?
 
@@ -79,7 +79,7 @@ It leaks the Activity across rotation, crashes when it shows the Toast from a ba
 
 Both hold a current value the UI observes. `LiveData` is lifecycle-aware on its own but tied to Android and the main thread; `StateFlow` is plain Kotlin with an initial value and every Flow operator, and gets its lifecycle from `repeatOnLifecycle` or `collectAsStateWithLifecycle()`.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64423)
+[Full answer →](https://irbisa.com/topic/android-architecture/livedata-or-stateflow-in-a-viewmodel/)
 
 ### 11. What does an observer of `count` receive when `bump()` runs on the main thread, and how do `setValue` and `postValue` differ?
 
@@ -105,7 +105,7 @@ The observer gets `0`, then `3`, then `2`: `setValue` delivers at once, while `p
 
 A UseCase is one business operation expressed as a single callable class, and it earns its place when the logic is shared between screens or too involved for a ViewModel to own.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64402)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-belongs-inside-a-usecase/)
 
 ### 13. Do you model a screen's state as a sealed Loading/Success/Error hierarchy or as one data class with flags? What breaks with each?
 
@@ -154,19 +154,19 @@ A second model earns its keep only when two layers would otherwise be forced to 
 
 Code becomes untestable when it reaches out for its dependencies (singletons, `Context`, the real clock, a hardcoded dispatcher) instead of receiving them; constructor injection plus a few seams fixes almost all of it.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-4406)
+[Full answer →](https://irbisa.com/topic/android-architecture/what-makes-android-code-hard-to-unit-test/)
 
 ### 18. Describe the architecture of your last Android app.
 
 My last app was a Compose and Hilt app with `:app`, `:feature:*` and `:core:*` modules, where a screen's ViewModel exposes one `StateFlow` over a Room-backed repository; then name one decision you would defend and one you would change.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64419)
+[Full answer →](https://irbisa.com/topic/android-architecture/describe-the-architecture-of-your-last-android-app/)
 
 ### 19. A screen needs the profile, the cart and a feature flag, each arriving as its own repository Flow. How do you turn those into one `StateFlow<UiState>`?
 
 Combine the sources into the single state object the screen renders, then share the result with `stateIn` so a rotation does not restart every query underneath.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64404)
+[Full answer →](https://irbisa.com/topic/android-architecture/a-screen-needs-the-profile-the-cart-and-a-feature-flag-each-arriving-as-its-own/)
 
 ### 20. Find the bug: the orders screen keeps flickering between a spinner and the list, and the database query runs over and over.
 
@@ -197,16 +197,16 @@ fun OrdersScreen(vm: OrdersViewModel) {
 
 Errors have to be translated at the same boundary the data is: the repository turns transport failures into a domain type the UI can handle exhaustively, and whatever it uses to catch them must let `CancellationException` through untouched.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64411)
+[Full answer →](https://irbisa.com/topic/android-architecture/a-snackbar-reads-httpexception/)
 
 ### 22. How would you split a large Android app into Gradle modules, which module may depend on which, and how do you break a cycle between two features?
 
 One thin `:app`, one module per feature and shared `:core:*` modules below them; features depend on core and never on each other, and only `:app` sees everything. That keeps builds parallel and lets the compiler enforce the boundaries.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-4405)
+[Full answer →](https://irbisa.com/topic/android-architecture/how-would-you-split-a-large-android-app-into-gradle-modules-which-module-may/)
 
 ### 23. You inherit a Fragment-and-XML app with the business logic sitting in the Fragments. How do you get it onto Compose and MVVM without a rewrite?
 
 Migrate screen by screen from the leaves inwards, adding a ViewModel first and Compose second, so that every commit is shippable.
 
-[Full answer →](https://irbisa.com/topic/android-architecture/#q-64407)
+[Full answer →](https://irbisa.com/topic/android-architecture/you-inherit-a-fragment-and-xml-app-with-the-business-logic-sitting/)

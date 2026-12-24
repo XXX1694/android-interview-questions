@@ -14,7 +14,7 @@ animate*AsState, Transition, AnimatedContent, Animatable, pointerInput, drag, ne
 
 Оберните его в `AnimatedVisibility(visible = ...)`: он компонует содержимое, когда `visible` равно true, проигрывает `EnterTransition` при появлении и `ExitTransition` при исчезновении, а по окончании выхода убирает содержимое из композиции.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-animation-gestures/#q-69422)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-animation-gestures/how-do-you-animate-a-composable-appearing-and-disappearing/)
 
 ### 3. Как сделать бесконечно повторяющуюся анимацию, например пульсирующую точку или шиммер загрузки?
 
@@ -59,7 +59,7 @@ fun Total(count: Int) {
 
 `animate*AsState` анимирует одно значение к цели; `updateTransition` ведёт несколько значений от одного состояния, чтобы они оставались синхронными; `Animatable` даёт императивное значение на корутинах, когда анимацией должен управлять жест или событие.
 
-[Полный ответ →](https://irbisa.com/ru/topic/compose-animation-gestures/#q-69401)
+[Полный ответ →](https://irbisa.com/ru/topic/compose-animation-gestures/what-is-the-difference-between-animate-asstate-updatetransition-and-animatable/)
 
 ### 8. Версии A и B анимируют одни и те же два `Animatable`. Сколько длится каждая и в каком порядке меняются значения?
 

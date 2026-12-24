@@ -14,7 +14,7 @@ Add `Modifier.animateContentSize()` to the container: whenever its measured size
 
 Wrap it in `AnimatedVisibility(visible = ...)`; it composes the content when `visible` is true, plays an `EnterTransition` on the way in and an `ExitTransition` on the way out, and removes the content from the composition when the exit ends.
 
-[Full answer →](https://irbisa.com/topic/compose-animation-gestures/#q-69422)
+[Full answer →](https://irbisa.com/topic/compose-animation-gestures/how-do-you-animate-a-composable-appearing-and-disappearing/)
 
 ### 3. How do you make an animation repeat forever, such as a pulsing dot or a loading shimmer?
 
@@ -59,7 +59,7 @@ All three give you a `DrawScope` with `drawCircle`, `drawLine`, `drawArc`, `draw
 
 `animate*AsState` animates one value towards a target; `updateTransition` drives several values from one state so they stay in sync; `Animatable` is an imperative, coroutine-driven value for when a gesture or an event must control the animation.
 
-[Full answer →](https://irbisa.com/topic/compose-animation-gestures/#q-69401)
+[Full answer →](https://irbisa.com/topic/compose-animation-gestures/what-is-the-difference-between-animate-asstate-updatetransition-and-animatable/)
 
 ### 8. Versions A and B animate the same two `Animatable`s. How long does each take, and in what order do the values move?
 

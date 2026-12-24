@@ -8,55 +8,55 @@ Staged rollout в Play и всплески ANR, баги на устройств
 
 Расскажите о **приложении, над которым работаете сегодня**, о прошлом опыте, который сформировал вас как Android-разработчика, и о том, почему эта роль стала нужным шагом, минуты за две.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76501)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/give-me-a-quick-overview-of-your-android-experience-and-what-you-are-working/)
 
 ### 2. Что подталкивает вас сменить работу и почему именно эта Android-команда?
 
 Объясните переход одной **причиной, обращённой в будущее**, и двумя конкретными вещами об этой команде, чтобы интервьюер поверил, что вы не уйдёте от них по той же причине.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76502)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/what-is-pushing-you-to-change-jobs/)
 
 ### 3. Расскажите об Android-проекте, которым гордитесь, и о части, которую сделали лично вы.
 
 Выберите проект, где **ограничения Android определили архитектуру**, например смерть процесса, фоновые лимиты или нестабильная сеть, и покажите, какие решения были вашими и чем всё закончилось.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76503)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/describe-an-android-project-you-are-proud-of-and-the-part-you-personally-built/)
 
 ### 4. Что у вас как у Android-инженера получается лучше всего, а что слабее всего?
 
 Подберите сильные стороны под **то, что нужно этой Android-команде**, подтвердите каждую результатом и выберите слабость вне ядра роли вместе с привычкой, которая её уже исправляет.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76504)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/as-an-android-engineer-what-do-you-do-best/)
 
 ### 5. Какую зарплату вы держите в голове для этой Android-роли?
 
 Назовите **изученную вилку** для Android-инженеров вашего уровня, уточните основу (до налогов или на руки, в месяц или в год) и скажите, что итоговая цифра зависит от всего оффера.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76505)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/what-salary-do-you-have-in-mind-for-this-android-role/)
 
 ### 6. Хотите ли вы что-нибудь спросить у нас об Android-команде?
 
 Спросите то, что вам действительно нужно знать перед принятием оффера, например **о здоровье сборки, vitals и зонах ответственности**: эти вопросы заодно показывают интервьюеру, что для вас важно.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76506)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/is-there-anything-you-would-like-to-ask-us-about-the-android-team/)
 
 ### 7. Расскажите об Android-баге, который сначала не удавалось воспроизвести. Как вы добрались до причины?
 
 Выберите баг, который **проявлялся только вне debug-сборок** или после вмешательства системы, и расскажите, как вы его воспроизвели, в чём была причина и какую проверку добавили.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76507)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/tell-me-about-an-android-bug-you-could-not-reproduce-at-first/)
 
 ### 8. Расскажите о баге, который проявлялся только на телефонах определённых производителей. Как вы его отследили?
 
 Покажите, как вы **разрезали отчёты** по производителю, модели и версии Android, воспроизвели баг без нужного телефона на руках и исправили весь класс проблемы, а не одну модель.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76508)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/tell-me-about-a-bug-that-appeared-only-on-certain-manufacturers-phones/)
 
 ### 9. Расскажите о своей ошибке, которая дошла до пользователей Android. Что вы изменили после неё?
 
 Возьмите свою ошибку с **ограниченным радиусом поражения**, объясните, как остановили ущерб, и главный вес отдайте изменению в тестах или процессе, которое не даст ей повториться.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76509)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/tell-me-about-a-mistake-of-yours-that-reached-android-users/)
 
 ### 10. Во время staged rollout в Play резко выросли краши или ANR. Что вы сделали первым делом и что потом?
 
@@ -68,13 +68,13 @@ Staged rollout в Play и всплески ANR, баги на устройств
 
 Выберите **настоящее разногласие** и покажите, какое доказательство или прототип его закрыли, что решили и что вы с коллегой и дальше хорошо работали вместе.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76511)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/describe-a-technical-disagreement-with-another-android-developer/)
 
 ### 12. Как вы оцениваете Android-задачу, которая должна работать на сотнях моделей устройств, и что делаете, когда срок съезжает?
 
 Добавляйте в каждую оценку **строку на тестирование по устройствам и версиям ОС**, называйте диапазон, а не одну дату, и говорите продакту о вероятном сдвиге, пока ещё есть из чего выбирать.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76512)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/how-do-you-put-a-number-on-android-work-that-has-to-run-on-hundreds-of-device/)
 
 ### 13. Продукт просит фичу, которая конфликтует с фоновыми ограничениями Android или политиками Play. Как вы с этим справлялись?
 
@@ -86,13 +86,13 @@ Staged rollout в Play и всплески ANR, баги на устройств
 
 Приведите случай, когда **обратная связь не о коде** изменила ваш подход к работе, и покажите, что на ревью вы объясняете риски через поведение в рантайме, а мелочи помечаете как необязательные.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76514)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/tell-me-about-feedback-that-changed-how-you-work-as-an-android-developer/)
 
 ### 15. Что вы сделали, чтобы прокачать Android-инженеров вокруг себя, будь то джуниор или вся команда?
 
 Выберите историю, где **заслуга досталась другому**: джуниор сам выпустил что-то важное или цифры команды улучшились благодаря привычкам и инструментам, которые ввели вы.
 
-[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/#q-76515)
+[Полный ответ →](https://irbisa.com/ru/topic/android-behavioral-interview/what-have-you-done-to-level-up-the-android-engineers-around-you-a-junior/)
 
 ### 16. Как вы добились от продукта ресурсов на техдолг в Android, например медленную сборку Gradle или старый сетевой слой?
 

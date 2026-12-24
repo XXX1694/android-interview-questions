@@ -32,7 +32,7 @@ An upload only hands the binary to the store: it is then processed, reviewed and
 
 An APK is an installable package; an AAB is a publishing format that cannot be installed. Play turns it into a base APK plus split APKs per ABI, screen density and language, signs them with the app signing key and serves each device only what it needs.
 
-[Full answer →](https://irbisa.com/topic/mobile-release-store/#q-68509)
+[Full answer →](https://irbisa.com/topic/mobile-release-store/what-is-the-difference-between-an-apk-and-an-android-app-bundle/)
 
 ### 6. Marketing wants a new description and screenshots today, but there is no new build. What can you change on each store without one?
 
@@ -44,7 +44,7 @@ On Play the store listing is published separately from releases, so new text and
 
 Every year Play requires new apps and updates to target a recent API level: from 31 August 2026 that is API 36 (Android 16). Miss it and Play refuses the upload, and an app that falls further behind stops being offered to new users on newer devices.
 
-[Full answer →](https://irbisa.com/topic/mobile-release-store/#q-68511)
+[Full answer →](https://irbisa.com/topic/mobile-release-store/what-are-google-plays-target-api-level-requirements/)
 
 ### 8. How do Play's staged rollout and Apple's phased release work, and what does halting do to users who already updated?
 

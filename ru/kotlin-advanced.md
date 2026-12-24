@@ -8,13 +8,13 @@
 
 `typealias` задаёт просто второе имя для существующего типа: компилятор везде подставляет настоящий тип, поэтому в байткоде ничего нового не появляется, и `UserId` полностью взаимозаменяем с `Long`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-3905)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-is-a-typealias-what-does-it-compile-to/)
 
 ### 2. Как работает вариантность в дженериках Kotlin (`out`, `in`, star projection) и как это соотносится с PECS из Java?
 
 По умолчанию generic-типы инвариантны; `out T` делает тип ковариантным, потому что он только отдаёт `T`, а `in T` делает его контравариантным, потому что он только принимает `T`. Это котлиновская версия правила Producer-Extends, Consumer-Super из Java.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-3901)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/how-does-variance-work-in-kotlin-generics-out-in-star-projection/)
 
 ### 3. Почему один объект `Loading` подходит для любого `UiState<T>` в этом коде и что сломается, если убрать `out`?
 
@@ -55,7 +55,7 @@ handle(listOf(1, 2, 3))
 
 Тело `inline`-функции и переданные ей лямбды копируются в каждое место вызова, поэтому объект `Function` не создаётся и лишнего вызова нет; `noinline` оставляет конкретную лямбду настоящим объектом, а `crossinline` запрещает нелокальный `return` из лямбды, которая выполняется в другом контексте.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-3902)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-does-inline-do-in-kotlin-what-are-noinline-and-crossinline-for/)
 
 ### 6. Этот `inline`-хелпер не компилируется: от чего вас защищает компилятор и какие есть два способа это исправить?
 
@@ -79,19 +79,19 @@ fun save() {
 
 `reified` делает параметр типа доступным в рантайме: тело inline-функции копируется в каждое место вызова, и компилятор подставляет туда конкретный тип, поэтому работают `T::class`, `is T` и `as T`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63915)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-is-reified-why-does-it-only-work-with-inline-functions/)
 
 ### 8. Как работают делегаты свойств и когда использовать `lazy`, `observable`, `vetoable`, `notNull` или `by map`?
 
 `val x by d` передаёт геттер и сеттер свойства объекту `d`: компилятор хранит `d` в скрытом поле и превращает каждое чтение в `d.getValue(this, ::x)`, а каждую запись превращает в `d.setValue(this, ::x, value)`.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-3903)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/how-do-property-delegates-work/)
 
 ### 9. Потокобезопасен ли `by lazy` и что меняют режимы `LazyThreadSafetyMode`?
 
 По умолчанию да: `lazy { }` использует `SYNCHRONIZED`, поэтому инициализатор выполняется ровно один раз, даже если несколько потоков читают свойство одновременно; два других режима жертвуют этой гарантией ради меньшего числа блокировок.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63916)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/is-by-lazy-thread-safe/)
 
 ### 10. Найдите баг: `add()` кладёт товар в корзину, но экран не перерисовывается; его обновляет только `clear()`.
 
@@ -120,25 +120,25 @@ class CartStore(private val onChange: (List<String>) -> Unit) {
 
 `@JvmInline value class UserId(val raw: Long)` задаёт отдельный тип на этапе компиляции, но в рантайме компилятор везде, где может, использует исходный `Long` напрямую, так что вы получаете типобезопасность без объекта на каждое значение.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-3906)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-is-a-value-class-in-kotlin-and-in-which-cases-does-it-still-allocate/)
 
 ### 12. Что дают Java-коду аннотации `@JvmStatic`, `@JvmOverloads`, `@JvmField` и `@JvmName`?
 
 Они меняют JVM-форму Kotlin-объявления, чтобы Java могла вызывать его естественно: настоящий статический метод, перегрузки, которые подразумевают аргументы по умолчанию, обычное поле или другое JVM-имя.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63901)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-do-jvmstatic-jvmoverloads-jvmfield-and-jvmname-do-for-java-callers-of-your/)
 
 ### 13. Свойство с не-null типом `String` в рантайме оказалось null и уронило приложение: как null прошёл мимо компилятора?
 
 Null safety в Kotlin покрывает только код, который проверил компилятор Kotlin; null просачивается через платформенные типы Java, десериализацию на рефлексии, `!!` и `lateinit`, непроверяемые дженерики и порядок инициализации.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63905)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/a-property-declared-as-non-null-string-held-null-at-runtime-and-crashed/)
 
 ### 14. Как в Kotlin работают аннотации и кодогенерация: что определяет retention и зачем переходить с kapt на KSP?
 
 Аннотация представляет собой метаданные на объявлении; её retention определяет, где она сохранится (только в исходниках, в class-файле или для рефлексии в рантайме), а annotation processors читают её на этапе компиляции и генерируют код. Так работают Room, Hilt и кодогенерация Moshi.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63918)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/how-do-annotations-and-code-generation-work-in-kotlin/)
 
 ### 15. Почему компилятор требует `@OptIn(...)` перед вызовом некоторых API и как объявить свой opt-in маркер?
 
@@ -205,10 +205,10 @@ DSL на Kotlin пишется обычным кодом на лямбдах с 
 
 Context parameter задаёт зависимость, которую функция объявляет, но которую никто не передаёт явно: компилятор подставляет её из подходящего контекста, уже доступного в области видимости, поэтому «фоновые» вещи вроде логгера или транзакции больше не нужно протаскивать через каждую сигнатуру.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63902)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-are-context-parameters-in-kotlin/)
 
 ### 23. Что изменилось с компилятором K2 и Kotlin 2.x и что это значит для Android-проекта?
 
 Kotlin 2.0 сделал K2 (переписанный фронтенд компилятора) версией по умолчанию: более быстрый анализ и более умные smart cast почти без изменений в исходниках, а релизы 2.x с тех пор используют его, чтобы регулярно выпускать новые возможности языка.
 
-[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/#q-63919)
+[Полный ответ →](https://irbisa.com/ru/topic/kotlin-advanced/what-changed-with-the-k2-compiler-and-kotlin-2-x/)
